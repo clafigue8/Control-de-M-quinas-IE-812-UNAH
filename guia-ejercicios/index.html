@@ -96,6 +96,12 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1.5px solid 
 #menu a span{min-width:22px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
 #menu a:hover,#menu a:focus-visible{background:var(--soft);outline:none}
 #menu a.on{background:var(--soft);border-left-color:var(--red);font-weight:700}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:26px}
+.lista a{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;border-radius:3px}
+.lista a:hover,.lista a:focus-visible{border-color:var(--red);outline:none;background:var(--soft)}
+.lista span{grid-row:span 2;font-weight:800;font-stretch:112%;font-size:24px;line-height:1;color:var(--red);min-width:30px}
+.lista b{font-size:16.5px}
+.lista small{color:var(--mut);font-size:14px;line-height:1.4}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1.5px solid var(--ink)}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:3px}
 .pn a:hover,.pn a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
@@ -114,19 +120,21 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <header class="band top view" data-v="inicio">
 <div class="wrap">
 <h1>Control de Máquinas Eléctricas: guía de ejercicios resueltos</h1>
-<p class="lead">Ejercicios de automatización con PLC resueltos paso a paso: enunciado, tabla de entradas y salidas, alambrado del PLC y el programa en los tres lenguajes, <b>Grafcet</b>, <b>compuertas lógicas (FBD)</b> y <b>Ladder</b>. Los tres dicen exactamente lo mismo; abajo está primero el ejemplo más sencillo para ver cómo se traduce uno en otro.</p>
+<p class="lead">Quince ejercicios de automatización con PLC, resueltos paso a paso. Cada uno trae su enunciado, la tabla de entradas y salidas, el alambrado del PLC y el programa en Grafcet, compuertas lógicas (FBD) y Ladder, con las ecuaciones y una explicación de cómo funciona. Si es la primera vez, empiecen por <a href="#metodo">el método</a>: ahí se explica cómo se pasa de un lenguaje a otro.</p>
+<div class="lista" id="lista"></div>
+</div>
+</header>
+
+
+<section class="band view" id="metodo" data-v="metodo">
+<div class="wrap">
+<h2>El método: siempre los mismos seis pasos</h2>
+<p>Primero, el circuito más sencillo (marcha y paro de un motor) dibujado en los tres lenguajes. Los tres dicen exactamente lo mismo.</p>
 <div class="three">
  <div class="dg"><b><span class="tag g">Grafcet</span>Marcha y paro de un motor</b><div class="scroll" data-r="mp:graf"></div><p>Etapa 0 = parado. Con marcha (I1) y paro y térmico sin accionar pasa a la etapa 1, que enciende KM1. Paro o térmico la regresan a 0.</p></div>
  <div class="dg"><b><span class="tag">Ladder</span>Mismo circuito</b><div class="scroll" data-r="mp:lad"></div><p>Marcha en paralelo con el contacto del propio Q1 (auto-retención), en serie con paro y térmico.</p></div>
  <div class="dg"><b><span class="tag f">Compuertas</span>Mismo circuito</b><div class="scroll" data-r="mp:fbd"></div><p>Paralelo = OR, serie = AND: <code>Q1 = (I1 + Q1) · I2 · I3</code>.</p></div>
 </div>
-</div>
-</header>
-
-
-<section class="band view" id="metodo" data-v="inicio">
-<div class="wrap">
-<h2>El método: siempre los mismos seis pasos</h2>
 <p>Si aprenden este procedimiento, cualquier ejercicio de secuencias sale igual. Todas las soluciones de esta guía lo siguen.</p>
 <div class="two">
 <div>
@@ -1473,18 +1481,22 @@ for(const el of document.querySelectorAll('[data-r]')){
 const views=[...document.querySelectorAll('.view')];
 const ids=['inicio'];views.forEach(v=>{if(!ids.includes(v.dataset.v))ids.push(v.dataset.v)});
 const short={puerta:'Puerta automática',escalera:'Escalera mecánica',motores:'Dos motores, un pulsador',ventiladores:'Ventiladores',estrella:'Estrella-triángulo',analisis:'Análisis de un Ladder',contactos:'Contactos a bloques',teoria:'Teoría: Grafcet y FBD',xor:'Compuertas (XOR)',semaforo:'Semáforo',tolvas:'Tolvas y cinta',robot:'Cintas y robot',autotrafo:'Autotransformador',tanques:'Depósitos con flotadores',grua:'Grúa de electrólisis'};
-const name=k=>k==='inicio'?'Inicio y método':short[k]||k;
+const desc={puerta:'Sensores, finales de carrera y 5 s de espera con motor reversible.',escalera:'Sensores de presión, paro diferido y paro de emergencia.',motores:'Primera pulsación motor 1, segunda pulsación motor 2.',ventiladores:'Extracción e inyección con vigilancia de aire de 8 s.',estrella:'Arranque estrella-triángulo con protecciones y pilotos.',analisis:'Leer un Ladder: circuito equivalente, entradas, salidas y conexiones.',contactos:'Pasar un circuito de relés a lenguaje de bloques.',teoria:'Qué es Grafcet y qué es el lenguaje de bloques.',xor:'Tabla de verdad y ecuación de un O-exclusivo.',semaforo:'Amarilla, roja y verde en ciclo con temporizadores.',tolvas:'Cinta reversible, electroválvulas y dos recipientes.',robot:'Detector, robot y contador de 4 cajas.',autotrafo:'Arranque a tensión reducida con tomas de 50 % y 65 %.',tanques:'Tabla de verdad y función mayoría con tres flotadores.',grua:'Secuencia de movimientos con finales de carrera y baño de 5 s.'};
+const name=k=>k==='inicio'?'Inicio':k==='metodo'?'Método y símbolos':short[k]||k;
+const ex=ids.filter(k=>short[k]),no=k=>ex.indexOf(k)+1;
+document.getElementById('lista').innerHTML=ex.map(k=>`<a href="#${k}"><span>${no(k)}</span><b>${name(k)}</b><small>${desc[k]}</small></a>`).join('');
 const menu=document.getElementById('menu'),mb=document.getElementById('mb');
-menu.innerHTML=ids.map((k,i)=>`<a href="#${k}" data-k="${k}"><span>${i?i:'•'}</span>${name(k)}</a>`).join('');
+menu.innerHTML=ids.map(k=>`<a href="#${k}" data-k="${k}"><span>${no(k)||'•'}</span>${name(k)}</a>`).join('');
 ids.forEach((k,i)=>{const last=[...document.querySelectorAll(`.view[data-v="${k}"]`)].pop().querySelector('.wrap');
  const d=document.createElement('div');d.className='pn';
- d.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${i-1?'Ejercicio '+(i-1)+': ':''}${name(ids[i-1])}</a>`:'')+(i<ids.length-1?`<a class="nx" href="#${ids[i+1]}">Ejercicio ${i+1}: ${name(ids[i+1])} →</a>`:'');
+ const lab=k=>(no(k)?'Ejercicio '+no(k)+': ':'')+name(k);
+ d.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${lab(ids[i-1])}</a>`:'')+(i<ids.length-1?`<a class="nx" href="#${ids[i+1]}">${lab(ids[i+1])} →</a>`:'');
  last.appendChild(d)});
-function show(){let h=location.hash.slice(1);const toMet=h==='metodo';if(toMet)h='inicio';if(!ids.includes(h))h='inicio';
+function show(){let h=location.hash.slice(1);if(!ids.includes(h))h='inicio';
  views.forEach(v=>v.hidden=v.dataset.v!==h);
  menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===h));
  menu.classList.remove('open');mb.setAttribute('aria-expanded','false');
- if(toMet)document.getElementById('metodo').scrollIntoView();else window.scrollTo(0,0)}
+ window.scrollTo(0,0)}
 mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
 addEventListener('hashchange',show);show();
 }
