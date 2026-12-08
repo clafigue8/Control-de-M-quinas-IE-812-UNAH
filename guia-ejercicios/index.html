@@ -86,6 +86,21 @@ li{margin-bottom:5px}
 .tt{width:auto;min-width:260px}
 .tt td,.tt th{text-align:center;font-variant-numeric:tabular-nums}
 a{color:var(--red)}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1.5px solid var(--ink);background:var(--bg)}
+.sideh{padding:18px 16px 14px;border-bottom:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sideh b{font-weight:800;font-stretch:112%;font-size:17px;line-height:1.15}
+#mb{display:none;font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+#menu{padding:6px 0 20px}
+#menu a{border:0;border-radius:0;flex:initial;display:flex;gap:10px;align-items:baseline;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;border-left:4px solid transparent;border-bottom:1px solid var(--line)}
+#menu a span{min-width:22px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+#menu a:hover,#menu a:focus-visible{background:var(--soft);outline:none}
+#menu a.on{background:var(--soft);border-left-color:var(--red);font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:3px}
+.pn a:hover,.pn a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.pn a.nx{margin-left:auto}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{height:auto;z-index:10;border-right:0;border-bottom:1.5px solid var(--ink)}#mb{display:block}#menu{display:none;max-height:70vh;overflow:auto;border-top:1px solid var(--line)}#menu.open{display:block}.sideh{padding:10px 16px}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}}
 </style>
@@ -93,7 +108,10 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </head>
 <body>
 
-<header class="band top">
+<div class="app">
+<aside><div class="sideh"><b>Control de Máquinas</b><button id="mb" aria-expanded="false" aria-controls="menu">Ejercicios</button></div><nav id="menu" aria-label="Ejercicios"></nav></aside>
+<main>
+<header class="band top view" data-v="inicio">
 <div class="wrap">
 <h1>Control de Máquinas Eléctricas: guía de ejercicios resueltos</h1>
 <p class="lead">Ejercicios de automatización con PLC resueltos paso a paso: enunciado, tabla de entradas y salidas, alambrado del PLC y el programa en los tres lenguajes, <b>Grafcet</b>, <b>compuertas lógicas (FBD)</b> y <b>Ladder</b>. Los tres dicen exactamente lo mismo; abajo está primero el ejemplo más sencillo para ver cómo se traduce uno en otro.</p>
@@ -105,11 +123,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </header>
 
-<nav class="scroll" aria-label="Secciones">
-<a href="#metodo">Método</a><a href="#puerta">Puerta automática</a><a href="#escalera">Escalera mecánica</a><a href="#motores">Dos motores</a><a href="#ventiladores">Ventiladores</a><a href="#estrella">Estrella-triángulo</a><a href="#analisis">Análisis Ladder</a><a href="#contactos">Contactos a FBD</a><a href="#teoria">Teoría</a><a href="#xor">Compuertas</a><a href="#semaforo">Semáforo</a><a href="#tolvas">Tolvas</a><a href="#robot">Cintas y robot</a><a href="#autotrafo">Autotransformador</a><a href="#tanques">Depósitos</a><a href="#grua">Grúa electrólisis</a>
-</nav>
 
-<section class="band" id="metodo">
+<section class="band view" id="metodo" data-v="inicio">
 <div class="wrap">
 <h2>El método: siempre los mismos seis pasos</h2>
 <p>Si aprenden este procedimiento, cualquier ejercicio de secuencias sale igual. Todas las soluciones de esta guía lo siguen.</p>
@@ -146,7 +161,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="puerta">
+<section class="band plate view" id="puerta" data-v="puerta">
 <div class="wrap">
 <span class="no">Ejercicio 1</span>
 <h2>Puerta corrediza automática de centro comercial</h2>
@@ -219,7 +234,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="escalera">
+<section class="band plate view" id="escalera" data-v="escalera">
 <div class="wrap">
 <span class="no">Ejercicio 2</span>
 <h2>Escalera mecánica bidireccional con sensores de presión P1 y P2</h2>
@@ -282,7 +297,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="motores">
+<section class="band plate view" id="motores" data-v="motores">
 <div class="wrap">
 <span class="no">Ejercicio 3</span>
 <h2>Dos motores trifásicos con un solo pulsador de marcha</h2>
@@ -344,7 +359,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="ventiladores">
+<section class="band plate view" id="ventiladores" data-v="ventiladores">
 <div class="wrap">
 <span class="no">Ejercicio 4</span>
 <h2>Ventiladores de extracción e inyección con controladores de aire</h2>
@@ -403,7 +418,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="estrella">
+<section class="band plate view" id="estrella" data-v="estrella">
 <div class="wrap">
 <span class="no">Ejercicio 5</span>
 <h2>Arranque estrella-triángulo en Grafcet y en Ladder</h2>
@@ -471,7 +486,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="analisis">
+<section class="band plate view" id="analisis" data-v="analisis">
 <div class="wrap">
 <span class="no">Ejercicio 6</span>
 <h2>Análisis de un diagrama de escalera</h2>
@@ -523,7 +538,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="contactos">
+<section class="band plate view" id="contactos" data-v="contactos">
 <div class="wrap">
 <span class="no">Ejercicio 7</span>
 <h2>Del circuito de contactos al lenguaje de bloques: es un arranque estrella-triángulo</h2>
@@ -576,7 +591,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="teoria">
+<section class="band plate view" id="teoria" data-v="teoria">
 <div class="wrap">
 <span class="no">Ejercicio 8</span>
 <h2>Teoría: qué es Grafcet y qué es el lenguaje de bloques</h2>
@@ -615,7 +630,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="xor">
+<section class="band plate view" id="xor" data-v="xor">
 <div class="wrap">
 <span class="no">Ejercicio 9</span>
 <h2>Circuito de compuertas: es un O-exclusivo (XOR)</h2>
@@ -648,7 +663,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="semaforo">
+<section class="band plate view" id="semaforo" data-v="semaforo">
 <div class="wrap">
 <span class="no">Ejercicio 10</span>
 <h2>Semáforo de una cara: amarilla, roja, verde y se repite</h2>
@@ -707,7 +722,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="tolvas">
+<section class="band plate view" id="tolvas" data-v="tolvas">
 <div class="wrap">
 <span class="no">Ejercicio 11</span>
 <h2>Tres tolvas, una cinta reversible y dos recipientes</h2>
@@ -770,7 +785,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="robot">
+<section class="band plate view" id="robot" data-v="robot">
 <div class="wrap">
 <span class="no">Ejercicio 12</span>
 <h2>Dos cintas, un robot y un palet de 4 cajas</h2>
@@ -845,7 +860,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="autotrafo">
+<section class="band plate view" id="autotrafo" data-v="autotrafo">
 <div class="wrap">
 <span class="no">Ejercicio 13</span>
 <h2>Arranque a tensión reducida con autotransformador de 50% y 65%</h2>
@@ -914,7 +929,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 
-<section class="band plate" id="tanques">
+<section class="band plate view" id="tanques" data-v="tanques">
 <div class="wrap">
 <span class="no">Ejercicio 14</span>
 <h2>Tres depósitos de agua: la bomba trabaja con dos o tres flotadores</h2>
@@ -960,7 +975,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<section class="band plate" id="grua">
+<section class="band plate view" id="grua" data-v="grua">
 <div class="wrap">
 <span class="no">Ejercicio 15</span>
 <h2>Grúa del proceso de electrólisis: desengrase, aclarado y baño electrolítico</h2>
@@ -1046,6 +1061,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </section>
 
 <footer class="band"><div class="wrap"><p>Guía de ejercicios de Control de Máquinas Eléctricas. Los tiempos salen del enunciado cuando lo dice; donde no, son valores de ejemplo que pueden cambiar. Las direcciones son genéricas: ajústenlas al PLC que use su laboratorio.</p></div></footer>
+</main>
+</div>
 
 <script>
 {
@@ -1449,6 +1466,27 @@ for(const el of document.querySelectorAll('[data-r]')){
   else if(t==='eq')el.innerHTML=eqs(X.rungs);
  }catch(err){el.textContent='No se pudo dibujar este diagrama.';console.error(k,t,err)}
 }
+}
+</script>
+<script>
+{
+const views=[...document.querySelectorAll('.view')];
+const ids=['inicio'];views.forEach(v=>{if(!ids.includes(v.dataset.v))ids.push(v.dataset.v)});
+const short={puerta:'Puerta automática',escalera:'Escalera mecánica',motores:'Dos motores, un pulsador',ventiladores:'Ventiladores',estrella:'Estrella-triángulo',analisis:'Análisis de un Ladder',contactos:'Contactos a bloques',teoria:'Teoría: Grafcet y FBD',xor:'Compuertas (XOR)',semaforo:'Semáforo',tolvas:'Tolvas y cinta',robot:'Cintas y robot',autotrafo:'Autotransformador',tanques:'Depósitos con flotadores',grua:'Grúa de electrólisis'};
+const name=k=>k==='inicio'?'Inicio y método':short[k]||k;
+const menu=document.getElementById('menu'),mb=document.getElementById('mb');
+menu.innerHTML=ids.map((k,i)=>`<a href="#${k}" data-k="${k}"><span>${i?i:'•'}</span>${name(k)}</a>`).join('');
+ids.forEach((k,i)=>{const last=[...document.querySelectorAll(`.view[data-v="${k}"]`)].pop().querySelector('.wrap');
+ const d=document.createElement('div');d.className='pn';
+ d.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${i-1?'Ejercicio '+(i-1)+': ':''}${name(ids[i-1])}</a>`:'')+(i<ids.length-1?`<a class="nx" href="#${ids[i+1]}">Ejercicio ${i+1}: ${name(ids[i+1])} →</a>`:'');
+ last.appendChild(d)});
+function show(){let h=location.hash.slice(1);const toMet=h==='metodo';if(toMet)h='inicio';if(!ids.includes(h))h='inicio';
+ views.forEach(v=>v.hidden=v.dataset.v!==h);
+ menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===h));
+ menu.classList.remove('open');mb.setAttribute('aria-expanded','false');
+ if(toMet)document.getElementById('metodo').scrollIntoView();else window.scrollTo(0,0)}
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
+addEventListener('hashchange',show);show();
 }
 </script>
 </body>
