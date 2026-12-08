@@ -1,19 +1,27 @@
-# Exámenes resueltos IE-812: Control de Máquinas Eléctricas
+# Control de Máquinas Eléctricas: guía de ejercicios resueltos
 
-Guía de estudio con los exámenes de IE-812 (UNAH) resueltos paso a paso:
-tabla de entradas y salidas, alambrado del PLC, Grafcet, compuertas (FBD/BDF),
-Ladder, ecuaciones y la "película" de cada programa.
+Ejercicios de automatización con PLC resueltos paso a paso: enunciado, tabla de
+entradas y salidas, alambrado del PLC, Grafcet, compuertas (FBD/BDF), Ladder,
+ecuaciones y su funcionamiento paso a paso.
 
 Abrir `index.html` en el navegador (no necesita instalar nada).
 
-## Contenido
-- **Método**: cómo pasar de Grafcet a Ladder y a compuertas; símbolos básicos.
-- **Examen I-2026**: puerta automática, escalera mecánica bidireccional, dos motores con un pulsador.
-- **Examen II, I-2025**: ventiladores con Vext/Viny, arranque estrella-triángulo.
-- **Examen 22/11/2024**: puerta (Grafcet), análisis de un diagrama Ladder, circuito de contactos a FBD.
-- **Examen III-2023**: teoría de Grafcet y FBD, circuito XOR, semáforo.
-- **Examen II-2026**: tolvas con cinta reversible, cintas con robot y contador, autotransformador 50 % y 65 %.
-- **Examen II, III-2026**: tres depósitos con flotadores (función mayoría), grúa del proceso de electrólisis.
+## Ejercicios
+1. Puerta corrediza automática
+2. Escalera mecánica bidireccional
+3. Dos motores con un solo pulsador de marcha
+4. Ventiladores de extracción e inyección
+5. Arranque estrella-triángulo
+6. Análisis de un diagrama de escalera
+7. Circuito de contactos a lenguaje de bloques
+8. Teoría: Grafcet y lenguaje de bloques
+9. Circuito de compuertas (XOR)
+10. Semáforo
+11. Tolvas con cinta reversible
+12. Cintas, robot y palet
+13. Arranque con autotransformador 50 % y 65 %
+14. Depósitos de agua con flotadores
+15. Grúa del proceso de electrólisis
 
 Las direcciones (I1, Q1, M1…) son genéricas tipo LOGO!; en S7-1200 serían %I0.0, %Q0.0, %M0.1.
 Los tiempos que el enunciado no da son valores de ejemplo.

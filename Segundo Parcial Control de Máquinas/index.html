@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exámenes IE-812 resueltos</title>
-<meta name="claude:search" content="Guía de estudio con exámenes resueltos de Control de Máquinas Eléctricas: puerta automática, escalera mecánica bidireccional, dos motores con un pulsador, ventiladores, arranque estrella-triángulo, semáforo y análisis de diagramas. Cada ejercicio se explica paso a paso con tabla de entradas y salidas, alambrado del PLC, Grafcet, compuertas lógicas (FBD) y Ladder. Se ve como un cuaderno de planos eléctricos en blanco, negro y rojo.">
+<title>Ejercicios de Control de Máquinas</title>
+<meta name="claude:search" content="Guía de ejercicios resueltos de Control de Máquinas Eléctricas con PLC: puerta automática, escalera mecánica, motores, ventiladores, estrella-triángulo, semáforo, tolvas, robot, autotransformador, depósitos con flotadores y grúa de electrólisis. Cada ejercicio trae enunciado, tabla de entradas y salidas, alambrado, Grafcet, compuertas (FBD), Ladder, ecuaciones y su funcionamiento paso a paso. Se ve como un cuaderno de planos eléctricos en blanco, negro y rojo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -95,8 +95,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <header class="band top">
 <div class="wrap">
-<h1>Control de Máquinas Eléctricas: los exámenes resueltos</h1>
-<p class="lead">Cada problema de IE-812 (2023 a III-2026) resuelto paso a paso: qué pide, tabla de entradas y salidas, alambrado del PLC y el programa en los tres lenguajes, <b>Grafcet</b>, <b>compuertas lógicas (FBD)</b> y <b>Ladder</b>. Los tres dicen exactamente lo mismo; abajo está primero el ejemplo más sencillo para ver cómo se traduce uno en otro.</p>
+<h1>Control de Máquinas Eléctricas: guía de ejercicios resueltos</h1>
+<p class="lead">Ejercicios de automatización con PLC resueltos paso a paso: enunciado, tabla de entradas y salidas, alambrado del PLC y el programa en los tres lenguajes, <b>Grafcet</b>, <b>compuertas lógicas (FBD)</b> y <b>Ladder</b>. Los tres dicen exactamente lo mismo; abajo está primero el ejemplo más sencillo para ver cómo se traduce uno en otro.</p>
 <div class="three">
  <div class="dg"><b><span class="tag g">Grafcet</span>Marcha y paro de un motor</b><div class="scroll" data-r="mp:graf"></div><p>Etapa 0 = parado. Con marcha (I1) y paro y térmico sin accionar pasa a la etapa 1, que enciende KM1. Paro o térmico la regresan a 0.</p></div>
  <div class="dg"><b><span class="tag">Ladder</span>Mismo circuito</b><div class="scroll" data-r="mp:lad"></div><p>Marcha en paralelo con el contacto del propio Q1 (auto-retención), en serie con paro y térmico.</p></div>
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <section class="band" id="metodo">
 <div class="wrap">
 <h2>El método: siempre los mismos seis pasos</h2>
-<p>Si aprenden este procedimiento, cualquier problema de secuencias del examen sale igual. Todas las soluciones de esta guía lo siguen.</p>
+<p>Si aprenden este procedimiento, cualquier ejercicio de secuencias sale igual. Todas las soluciones de esta guía lo siguen.</p>
 <div class="two">
 <div>
 <ol class="steps">
@@ -140,17 +140,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 <div class="cols">
 <div class="dg"><b><span class="tag">Ladder</span>Símbolos básicos</b><div class="scroll" data-r="leg:lad"></div></div>
-<div class="dg"><b><span class="tag f">Compuertas</span>Los mismos símbolos en FBD</b><div class="scroll" data-r="leg:fbd"></div><p>En la norma IEC los bloques se dibujan como rectángulos con <b>&amp;</b> (AND), <b>≥1</b> (OR) y <b>1</b> con círculo (NOT); aquí usamos la forma de compuerta del examen. Es lo mismo.</p></div>
+<div class="dg"><b><span class="tag f">Compuertas</span>Los mismos símbolos en FBD</b><div class="scroll" data-r="leg:fbd"></div><p>En la norma IEC los bloques se dibujan como rectángulos con <b>&amp;</b> (AND), <b>≥1</b> (OR) y <b>1</b> con círculo (NOT); aquí usamos la forma de compuerta clásica. Es lo mismo.</p></div>
 </div>
 </div>
 </section>
 
-<!-- ======================= EXAMEN I-2026 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen I-2026</h2><p>Tres problemas; para cada uno se pide alambrado del PLC y programa. Aquí van los tres lenguajes en cada uno.</p></div></section>
 
 <section class="band plate" id="puerta">
 <div class="wrap">
-<span class="no">Problema 1 (también Examen 2024, problema 1)</span>
+<span class="no">Ejercicio 1</span>
 <h2>Puerta corrediza automática de centro comercial</h2>
 <p class="enun">La puerta abre y cierra sola al detectar personas con los sensores s1 y s2 (uno a cada lado). Un motor la mueve; los finales de carrera IL1 e IL2 limitan la apertura y el cierre. Sin presencia, la puerta queda abierta 5 s.</p>
 
@@ -159,7 +157,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <li>Un solo motor que abre <i>y</i> cierra = motor que gira en los dos sentidos. Necesitamos <b>dos contactores</b>: KM1 (abrir) y KM2 (cerrar), que nunca pueden estar juntos (sería un cortocircuito entre fases): <b>enclavamiento</b>.</li>
 <li>En el dibujo, IL1 está en el extremo del motor, así que <b>IL1 = puerta totalmente abierta</b>; IL2 está en el centro, <b>IL2 = puerta cerrada</b>.</li>
 <li>“5 s sin presencia”: el temporizador solo cuenta mientras s1 y s2 están en 0. Si alguien aparece, se reinicia.</li>
-<li>Seguridad que agregamos (el profesor la valora): si alguien llega mientras la puerta se cierra, la puerta <b>vuelve a abrir</b>.</li>
+<li>Seguridad que agregamos: si alguien llega mientras la puerta se cierra, la puerta <b>vuelve a abrir</b>.</li>
 </ul>
 
 <div class="two">
@@ -223,7 +221,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="escalera">
 <div class="wrap">
-<span class="no">Problema 2</span>
+<span class="no">Ejercicio 2</span>
 <h2>Escalera mecánica bidireccional con sensores de presión P1 y P2</h2>
 <p class="enun">La escalera arranca al pisar un sensor y va hacia el otro sin parar hasta que se active el otro sensor. P1 (arriba) hace bajar; P2 (abajo) hace subir. Mando de arranque, paro y paro de emergencia. Con paro y una persona en la escalera, termina el viaje. La emergencia para siempre. Sin nadie, queda parada. Elementos externos evitan la doble circulación.</p>
 
@@ -286,7 +284,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="motores">
 <div class="wrap">
-<span class="no">Problema 3</span>
+<span class="no">Ejercicio 3</span>
 <h2>Dos motores trifásicos con un solo pulsador de marcha</h2>
 <p class="enun">Los dos motores arrancan desde el mismo pulsador: primera pulsación, motor 1; segunda pulsación, motor 2. Cada motor tiene su protección, su pulsador de paro y su lámpara piloto.</p>
 
@@ -345,12 +343,10 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<!-- ======================= EXAMEN II I-2025 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen II, I-2025</h2><p>Ventiladores en lenguaje de bloques, y arranque estrella-triángulo en Grafcet y en Ladder.</p></div></section>
 
 <section class="band plate" id="ventiladores">
 <div class="wrap">
-<span class="no">Problema 1</span>
+<span class="no">Ejercicio 4</span>
 <h2>Ventiladores de extracción e inyección con controladores de aire</h2>
 <p class="enun">Dos ventiladores mantienen la presión de una habitación. El controlador Vext vigila el de extracción y Viny el de inyección; cada uno tiene un contacto NA y uno NC que cambian cuando pasa corriente de aire. La inyección no puede funcionar si Vext no detecta aire. Botonera de arranque y paro, lámpara de avería y de funcionamiento normal. Si un sensor detecta falla, el proceso se desactiva después de 8 s. Sin diagrama de fuerza.</p>
 
@@ -378,7 +374,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </tbody></table>
 </div>
 <div>
-<h3>Paso 3. Alambrado (inciso e)</h3>
+<h3>Paso 3. Alambrado del PLC</h3>
 <div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ven:wire"></div><p>El segundo contacto NA de Vext, en serie con KM2, garantiza por cableado que la inyección no funcione sin aire de extracción.</p></div>
 </div>
 </div>
@@ -399,7 +395,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <h3>Paso 5. Ecuaciones</h3>
 <ol class="eqs" data-r="ven:eq"></ol>
 
-<h3>Paso 6. Lenguaje de bloques (lo que pide el examen)</h3>
+<h3>Paso 6. Lenguaje de bloques</h3>
 <div class="dg"><b><span class="tag f">Compuertas</span>Programa de los ventiladores</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ven:fbd"></div><p>Red 9: la compuerta AND con I3 es la condición “inyección solo con aire de extracción”. Red 7: el temporizador se reinicia cada vez que el sistema vuelve a E1.</p></div>
 
 <h3>Paso 7. Ladder</h3>
@@ -409,9 +405,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="estrella">
 <div class="wrap">
-<span class="no">Problemas 2 y 3</span>
+<span class="no">Ejercicio 5</span>
 <h2>Arranque estrella-triángulo en Grafcet y en Ladder</h2>
-<p class="enun">Problema 2: diseño en Grafcet considerando protecciones, iluminación y arranque-paro con contactores, identificando entradas, salidas y cableado. Problema 3: el mismo proceso en Ladder con el mismo cableado.</p>
+<p class="enun">Diseñar el arranque estrella-triángulo de un motor trifásico en Grafcet y en Ladder, considerando protecciones, iluminación piloto y arranque-paro con contactores, identificando las entradas y salidas del PLC y su cableado.</p>
 
 <h3>Paso 1. Entender el proceso</h3>
 <ul>
@@ -447,7 +443,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>Paso 4. Grafcet (problema 2)</h3>
+<h3>Paso 4. Grafcet</h3>
 <div class="two">
 <div class="dg"><b><span class="tag g">Grafcet</span>Estrella-triángulo</b><div class="scroll" data-r="yd:graf"></div></div>
 <div>
@@ -464,9 +460,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <h3>Paso 5. Ecuaciones</h3>
 <ol class="eqs" data-r="yd:eq"></ol>
 
-<h3>Paso 6. Ladder (problema 3), sacado del Grafcet</h3>
+<h3>Paso 6. Ladder, sacado del Grafcet</h3>
 <div class="dg"><b><span class="tag">Ladder</span>Estrella-triángulo por etapas</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd:lad"></div></div>
-<p>Si el profesor acepta la versión clásica, sin etapas, el mismo arranque se escribe en cuatro renglones. Es la traducción directa del circuito de contactores:</p>
+<p>En la versión clásica, sin etapas, el mismo arranque se escribe en cuatro renglones. Es la traducción directa del circuito de contactores:</p>
 <div class="dg"><b><span class="tag">Ladder</span>Versión directa, con auto-retención</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd2:lad"></div><p>Aquí no hay pausa: KMY abre y KMΔ cierra en el mismo ciclo, y el enclavamiento por contactos auxiliares da el pequeño retardo físico.</p></div>
 
 <h3>Paso 7. Compuertas lógicas (FBD)</h3>
@@ -474,23 +470,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<!-- ======================= EXAMEN 2024 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen 22/11/2024</h2><p>Puerta automática en Grafcet, análisis de un diagrama de escalera y conversión de un circuito de contactos a bloques.</p></div></section>
-
-<section class="band plate">
-<div class="wrap">
-<span class="no">Problema 1</span>
-<h2>Puerta automática en Grafcet</h2>
-<p>Es el mismo problema 1 del examen I-2026. La respuesta completa (Grafcet, explicación de etapas, Ladder y compuertas) está en <a href="#puerta">Puerta corrediza automática</a>. Para este examen basta con la tabla de entradas y salidas y el Grafcet de esa sección.</p>
-</div>
-</section>
 
 <section class="band plate" id="analisis">
 <div class="wrap">
-<span class="no">Problema 2</span>
+<span class="no">Ejercicio 6</span>
 <h2>Análisis de un diagrama de escalera</h2>
+<p class="enun">Para el diagrama de escalera mostrado, contestar: a) ¿Cuál sería el circuito de contactos equivalente? Explique su funcionamiento. b) ¿Cuáles son las entradas y salidas del sistema? c) Al utilizar un PLC para controlar este circuito, ¿cuál sería su diagrama de conexiones?</p>
 <div class="two">
-<div class="dg"><b><span class="tag">Ladder</span>Diagrama del examen, redibujado</b><div class="scroll" data-r="an:lad"></div><p>Los dos primeros renglones alimentan la misma bobina x, así que están en paralelo.</p></div>
+<div class="dg"><b><span class="tag">Ladder</span>Diagrama del ejercicio, redibujado</b><div class="scroll" data-r="an:lad"></div><p>Los dos primeros renglones alimentan la misma bobina x, así que están en paralelo.</p></div>
 <div>
 <h3>Cómo leerlo</h3>
 <p>Primero se escriben las ecuaciones (serie = AND, paralelo = OR, contacto cerrado = NOT):</p>
@@ -503,7 +490,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>a) Circuito de contactos equivalente y funcionamiento (14 %)</h3>
+<h3>a) Circuito de contactos equivalente y funcionamiento</h3>
 <div class="dg"><b><span class="tag">Contactos</span>Circuito con relés KX, KA, KB y pulsador S1 (= c)</b><div class="scroll" data-r="an2:lad"></div></div>
 <ol class="steps">
 <li><b>Al energizar,</b> todos los relés están en reposo (a = b = x = 0).</li>
@@ -513,7 +500,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <li><b>Conclusión:</b> el circuito se comporta como <code>b = 1</code> siempre y <code>x = c</code>. Observen además que si KA pudiera activarse, la rama <code>a · /x</code> haría oscilar a KX (su propio contacto NC lo apagaría y lo volvería a encender): un error de diseño que conviene mencionar.</li>
 </ol>
 
-<h3>b) Entradas y salidas (9 %)</h3>
+<h3>b) Entradas y salidas</h3>
 <table class="stack"><thead><tr><th>Señal</th><th>Tipo</th><th>Dirección PLC</th><th>Elemento</th></tr></thead><tbody>
 <tr><td>c</td><td>Entrada</td><td>I1</td><td>Pulsador S1, NA</td></tr>
 <tr><td>x</td><td>Salida</td><td>Q1</td><td>Relé o carga KX</td></tr>
@@ -522,7 +509,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </tbody></table>
 <p>Si a, b o x solo se usan dentro del programa, también podrían ser marcas M; el diagrama los dibuja como bobinas, así que los tratamos como salidas.</p>
 
-<h3>c) Diagrama de conexiones del PLC (10 %)</h3>
+<h3>c) Diagrama de conexiones del PLC</h3>
 <div class="two">
 <div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC</b><div class="scroll" data-r="an:wire"></div></div>
 <div>
@@ -538,8 +525,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="contactos">
 <div class="wrap">
-<span class="no">Problema 3</span>
+<span class="no">Ejercicio 7</span>
 <h2>Del circuito de contactos al lenguaje de bloques: es un arranque estrella-triángulo</h2>
+<p class="enun">Se tiene un circuito de contactos con relé térmico F1, pulsador de paro S1 (STOP), pulsador de marcha S2 (START), contactores KM1, KM2 y KM3, un temporizador T1 y una lámpara L1. Convertirlo a lenguaje de bloques (BDF) utilizando la simbología respectiva y, al final, dar una breve descripción de su funcionamiento.</p>
 <h3>Paso 1. Leer el circuito</h3>
 <ul>
 <li><b>F1</b> es el relé térmico con dos contactos: 95-96 (NC) en serie con todo el mando, y 97-98 (NA) que enciende <b>L1</b> cuando dispara. L1 es la lámpara de falla.</li>
@@ -552,7 +540,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <h3>Paso 2. Ecuaciones</h3>
 <ol class="eqs" data-r="ct:eq"></ol>
 
-<h3>Paso 3. Lenguaje de bloques (lo que pide el examen)</h3>
+<h3>Paso 3. Lenguaje de bloques</h3>
 <div class="dg"><b><span class="tag f">Compuertas</span>Circuito convertido a FBD</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ct:fbd"></div></div>
 
 <div class="cols">
@@ -587,16 +575,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<!-- ======================= EXAMEN III-2023 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen III-2023</h2><p>Teoría de Grafcet y bloques, un circuito de compuertas y un semáforo con PLC.</p></div></section>
 
 <section class="band plate" id="teoria">
 <div class="wrap">
-<span class="no">Problemas 1 y 2</span>
+<span class="no">Ejercicio 8</span>
 <h2>Teoría: qué es Grafcet y qué es el lenguaje de bloques</h2>
+<p class="enun">1) ¿Qué es el lenguaje Grafcet? Dé una breve descripción de sus componentes. 2) ¿Qué es el lenguaje de bloques? Mencione algunos de sus componentes.</p>
 <div class="cols">
 <div>
-<h3>1. Lenguaje Grafcet (10 %)</h3>
+<h3>1. Lenguaje Grafcet</h3>
 <p><b>Grafcet</b> (Gráfico Funcional de Control Etapa-Transición, norma IEC 60848; en IEC 61131-3 se llama SFC) describe un automatismo <b>secuencial</b> como una serie de estados, llamados etapas, que se activan uno tras otro cuando se cumplen condiciones.</p>
 <table class="stack"><thead><tr><th>Componente</th><th>Qué es</th></tr></thead><tbody>
 <tr><td>Etapa inicial</td><td>Cuadro doble. Está activa al arrancar el sistema.</td></tr>
@@ -611,7 +598,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <p><b>Reglas de evolución:</b> (1) al inicio solo están activas las etapas iniciales; (2) una transición se franquea si su etapa anterior está activa y su receptividad es verdadera; (3) al franquearla se activan las etapas siguientes y se desactivan las anteriores; (4) transiciones franqueables a la vez se franquean a la vez; (5) si una etapa debe activarse y desactivarse al mismo tiempo, queda activa.</p>
 </div>
 <div>
-<h3>2. Lenguaje de bloques, FBD (10 %)</h3>
+<h3>2. Lenguaje de bloques, FBD</h3>
 <p>El <b>diagrama de bloques de funciones</b> (FBD, norma IEC 61131-3) es un lenguaje gráfico en el que el programa se dibuja como bloques unidos por líneas, igual que un circuito de compuertas digitales. Las señales entran por la izquierda y salen por la derecha.</p>
 <table class="stack"><thead><tr><th>Componente</th><th>Ejemplos</th></tr></thead><tbody>
 <tr><td>Variables</td><td>Entradas I, salidas Q, marcas M</td></tr>
@@ -630,10 +617,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="xor">
 <div class="wrap">
-<span class="no">Problema 3</span>
+<span class="no">Ejercicio 9</span>
 <h2>Circuito de compuertas: es un O-exclusivo (XOR)</h2>
+<p class="enun">Un circuito tiene dos entradas, A y B. La entrada A va directa a una compuerta AND y, negada, a otra AND; la entrada B va negada a la primera AND y directa a la segunda. Las dos AND entran a una OR cuya salida es X. Encontrar: a) la tabla de verdad; b) la ecuación booleana.</p>
 <div class="two">
-<div class="dg"><b><span class="tag f">Compuertas</span>El diagrama del examen</b><div class="scroll" data-r="xor:fbd"></div></div>
+<div class="dg"><b><span class="tag f">Compuertas</span>El diagrama del ejercicio</b><div class="scroll" data-r="xor:fbd"></div></div>
 <div>
 <h3>Paso a paso</h3>
 <ol class="steps">
@@ -642,14 +630,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <li>La OR suma las dos: <code>X = A · /B + /A · B = A ⊕ B</code>.</li>
 <li>Se lee: <b>X vale 1 cuando A y B son distintos</b>.</li>
 </ol>
-<h3>a) Tabla de verdad (5 %)</h3>
+<h3>a) Tabla de verdad</h3>
 <table class="tt"><thead><tr><th>A</th><th>B</th><th>A·/B</th><th>/A·B</th><th>X</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
 <tr><td>0</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
 <tr><td>1</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
 <tr><td>1</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
 </tbody></table>
-<h3>b) Ecuación booleana (5 %)</h3>
+<h3>b) Ecuación booleana</h3>
 <p><code>X = A·B̅ + A̅·B = A ⊕ B</code></p>
 </div>
 </div>
@@ -662,7 +650,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="semaforo">
 <div class="wrap">
-<span class="no">Problema 4</span>
+<span class="no">Ejercicio 10</span>
 <h2>Semáforo de una cara: amarilla, roja, verde y se repite</h2>
 <p class="enun">Al arrancar enciende la amarilla; después de un tiempo se apaga y enciende la roja; luego la verde; luego vuelve a la amarilla, hasta que se apague el semáforo. Mecanismo de encendido y apagado, lámparas de bajo consumo, todo a 120 V, PLC de 6 entradas y 4 salidas.</p>
 
@@ -688,12 +676,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </tbody></table>
 </div>
 <div>
-<h3>c) Alambrado del PLC (10 %)</h3>
+<h3>Paso 3. Alambrado del PLC</h3>
 <div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, 6 entradas, 4 salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:wire"></div></div>
 </div>
 </div>
 
-<h3>b) Grafcet (20 %)</h3>
+<h3>Paso 4. Grafcet</h3>
 <div class="two">
 <div class="dg"><b><span class="tag g">Grafcet</span>Semáforo</b><div class="scroll" data-r="sem:graf"></div></div>
 <div>
@@ -707,27 +695,25 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>Ecuaciones</h3>
+<h3>Paso 5. Ecuaciones</h3>
 <ol class="eqs" data-r="sem:eq"></ol>
 
-<h3>a) Ladder (20 %)</h3>
+<h3>Paso 6. Ladder</h3>
 <div class="dg"><b><span class="tag">Ladder</span>Programa del semáforo</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:lad"></div><p>Cada temporizador solo cuenta mientras su etapa está activa; al cambiar de etapa se reinicia solo. Por eso la amarilla dura 3 s cada vez que el ciclo vuelve.</p></div>
 
-<h3>a) Lenguaje de bloques (la otra opción del inciso a)</h3>
+<h3>Paso 7. Lenguaje de bloques</h3>
 <div class="dg"><b><span class="tag f">Compuertas</span>Programa del semáforo</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:fbd"></div></div>
 </div>
 </section>
 
-<!-- ======================= EXAMEN II-2026 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen II-2026</h2><p>Tolvas con cinta reversible (Ladder), cintas con robot (Grafcet) y arranque por autotransformador (bloques). En cada uno: la “película” del Ladder, paso a paso, y sus ecuaciones.</p></div></section>
 
 <section class="band plate" id="tolvas">
 <div class="wrap">
-<span class="no">Problema 1</span>
+<span class="no">Ejercicio 11</span>
 <h2>Tres tolvas, una cinta reversible y dos recipientes</h2>
 <p class="enun">Tolvas A, B y C vierten sobre una cinta que gira a la izquierda o a la derecha. BR1 (a la derecha) se llena con A y B al pulsar M1; BR2 (a la izquierda) se llena con B y C al pulsar M2. Cada recipiente tiene sensor de llenado (S1, S2). Nunca pueden accionarse los tres productos. Electroválvulas Da, Db y Dc.</p>
 
-<div class="note"><p><b>Ojo con los nombres:</b> en este examen <b>M1 y M2 son pulsadores</b> (cosas físicas con cable), no marcas. Para no confundirlas, los pulsadores entran por <code>I1</code> e <code>I2</code>, y las memorias internas se llaman <code>M10</code> (“estoy llenando BR1”) y <code>M20</code> (“estoy llenando BR2”).</p></div>
+<div class="note"><p><b>Ojo con los nombres:</b> en este ejercicio <b>M1 y M2 son pulsadores</b> (cosas físicas con cable), no marcas. Para no confundirlas, los pulsadores entran por <code>I1</code> e <code>I2</code>, y las memorias internas se llaman <code>M10</code> (“estoy llenando BR1”) y <code>M20</code> (“estoy llenando BR2”).</p></div>
 
 <h3>Paso 1. Entender el proceso</h3>
 <ul>
@@ -762,7 +748,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>Paso 4. Ladder (lo que pide el examen)</h3>
+<h3>Paso 4. Ladder</h3>
 <div class="dg"><b><span class="tag">Ladder</span>Programa de las tolvas</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="tol:lad"></div><p>Renglones 1 y 2: son marcha-paro con auto-retención, igual que el del motor del inicio de la página. El “paro” de cada uno es el sensor de lleno, y el contacto cerrado de la otra memoria es el bloqueo.</p></div>
 
 <h3>Paso 5. Ecuaciones</h3>
@@ -786,16 +772,16 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="robot">
 <div class="wrap">
-<span class="no">Problema 2</span>
+<span class="no">Ejercicio 12</span>
 <h2>Dos cintas, un robot y un palet de 4 cajas</h2>
 <p class="enun">Con Marcha inicia el proceso. Por la cinta 1 llegan cajas; al detectar una caja, el autómata para la cinta y activa el programa del robot (una bobina). Cuando el robot ha colocado 4 cajas en el palet, la cinta 2 funciona 10 s. Al final todo vuelve a su posición inicial.</p>
 
 <h3>Paso 1. Entender el proceso</h3>
 <ul>
-<li>Es una secuencia, por eso el profesor pidió Grafcet: esperar caja → robot → (¿ya son 4?) → cinta 2 → volver al inicio.</li>
+<li>Es una secuencia, por eso se resuelve con Grafcet: esperar caja → robot → (¿ya son 4?) → cinta 2 → volver al inicio.</li>
 <li>Para contar cajas se usa un <b>contador CTU</b> (cuenta hacia arriba). Cada vez que el robot termina una caja suma 1. Cuando llega a 4 (su valor PV), su contacto <code>C1</code> se cierra.</li>
 <li>El PLC necesita saber cuándo el robot terminó de colocar la caja: suponemos que el robot da una señal de <b>fin de ciclo</b> (I4). Es lo normal en un robot industrial.</li>
-<li>“Todo vuelve a su posición anterior”: después de los 10 s regresa a E0 y el contador se pone en 0. Si el profesor quiere que siga trabajando sin volver a pulsar Marcha, la flecha final va a E1 en vez de E0.</li>
+<li>“Todo vuelve a su posición anterior”: después de los 10 s regresa a E0 y el contador se pone en 0. Si se quiere que siga trabajando sin volver a pulsar Marcha, la flecha final va a E1 en vez de E0.</li>
 </ul>
 
 <div class="two">
@@ -822,7 +808,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>Paso 4. Grafcet (lo que pide el examen)</h3>
+<h3>Paso 4. Grafcet</h3>
 <div class="two">
 <div class="dg"><b><span class="tag g">Grafcet</span>Cintas y robot</b><div class="scroll" data-r="rob:graf"></div></div>
 <div>
@@ -861,7 +847,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="autotrafo">
 <div class="wrap">
-<span class="no">Problema 3</span>
+<span class="no">Ejercicio 13</span>
 <h2>Arranque a tensión reducida con autotransformador de 50% y 65%</h2>
 <p class="enun">Motor trifásico arrancado con un autotransformador con derivaciones de 50% y 65%, con circuito de fuerza, control por PLC, protecciones y lámparas piloto. Arrancar usando las dos derivaciones.</p>
 
@@ -905,11 +891,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 
-<h3>Paso 4. Lenguaje de bloques (lo que pide el examen)</h3>
+<h3>Paso 4. Lenguaje de bloques</h3>
 <div class="dg"><b><span class="tag f">Compuertas</span>Programa del autotransformador</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:fbd"></div></div>
 
 <h3>Paso 5. Ladder</h3>
-<div class="dg"><b><span class="tag">Ladder</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:lad"></div><p>Son las mismas tres etapas que el estrella-triángulo de I-2025, solo cambian los contactores que se encienden en cada una.</p></div>
+<div class="dg"><b><span class="tag">Ladder</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:lad"></div><p>Son las mismas tres etapas que el ejercicio de estrella-triángulo, solo cambian los contactores que se encienden en cada una.</p></div>
 
 <h3>Paso 6. Ecuaciones</h3>
 <ol class="eqs" data-r="at:eq"></ol>
@@ -927,17 +913,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<!-- ======================= EXAMEN II, III-2026 ======================= -->
-<section class="band exam"><div class="wrap"><h2>Examen II, III-2026</h2><p>Tres depósitos con flotadores (tabla de verdad, ecuación, Ladder y bloques) y la grúa del proceso de electrólisis (Grafcet).</p></div></section>
 
 <section class="band plate" id="tanques">
 <div class="wrap">
-<span class="no">Problema 1</span>
+<span class="no">Ejercicio 14</span>
 <h2>Tres depósitos de agua: la bomba trabaja con dos o tres flotadores</h2>
-<p class="enun">Tres depósitos alimentan un complejo industrial con un motor bomba. Cada depósito tiene un flotador (FL1, FL2, FL3). La bomba se acciona cuando están accionados dos o tres flotadores. Solo entradas y salidas del proceso.</p>
+<p class="enun">Tres depósitos alimentan un complejo industrial con un motor bomba. Cada depósito tiene un flotador (FL1, FL2, FL3). La bomba se acciona cuando están accionados dos o tres flotadores. Considerando únicamente las entradas y salidas del proceso, determinar: a) tabla de verdad; b) ecuación booleana; c) programa en Ladder; d) programa en BDF.</p>
 <div class="two">
 <div>
-<h3>a) Tabla de verdad (10 %)</h3>
+<h3>a) Tabla de verdad</h3>
 <p>Tres entradas dan 2³ = 8 combinaciones. Se marca 1 en la bomba donde hay <b>dos o tres</b> unos.</p>
 <table class="tt"><thead><tr><th>FL1</th><th>FL2</th><th>FL3</th><th>Bomba</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -951,7 +935,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </tbody></table>
 </div>
 <div>
-<h3>b) Ecuación booleana (10 %)</h3>
+<h3>b) Ecuación booleana</h3>
 <ol class="steps">
 <li><b>Suma de productos</b>: un término por cada fila con 1 (una variable en 0 se escribe negada):<br><code>B = /FL1·FL2·FL3 + FL1·/FL2·FL3 + FL1·FL2·/FL3 + FL1·FL2·FL3</code></li>
 <li><b>Simplificar</b>: el término FL1·FL2·FL3 se puede usar varias veces (A + A = A). Se junta con cada uno de los otros tres, por ejemplo <code>FL1·FL2·/FL3 + FL1·FL2·FL3 = FL1·FL2·(/FL3 + FL3) = FL1·FL2</code>.</li>
@@ -962,8 +946,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </div>
 <div class="cols">
-<div class="dg"><b><span class="tag">Ladder</span>c) Programa en Ladder (15 %)</b><div class="scroll" data-r="tq:lad"></div><p>Tres ramas en paralelo (los tres “+”), cada una con dos contactos en serie (los “·”).</p></div>
-<div class="dg"><b><span class="tag f">Compuertas</span>d) Programa en bloques, BDF (15 %)</b><div class="scroll" data-r="tq:fbd"></div><p>Tres compuertas AND, una por cada par de flotadores, que entran a una OR.</p></div>
+<div class="dg"><b><span class="tag">Ladder</span>c) Programa en Ladder</b><div class="scroll" data-r="tq:lad"></div><p>Tres ramas en paralelo (los tres “+”), cada una con dos contactos en serie (los “·”).</p></div>
+<div class="dg"><b><span class="tag f">Compuertas</span>d) Programa en bloques, BDF</b><div class="scroll" data-r="tq:fbd"></div><p>Tres compuertas AND, una por cada par de flotadores, que entran a una OR.</p></div>
 </div>
 <div class="dg"><b><span class="tag">Alambrado</span>Conexión al PLC</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="tq:wire"></div></div>
 <h3>Película del Ladder</h3>
@@ -978,7 +962,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band plate" id="grua">
 <div class="wrap">
-<span class="no">Problema 2</span>
+<span class="no">Ejercicio 15</span>
 <h2>Grúa del proceso de electrólisis: desengrase, aclarado y baño electrolítico</h2>
 <p class="enun">La grúa lleva la jaula a tres baños en orden. Con Marcha: sube hasta S2, avanza hasta S4, baja hasta S1, sube hasta S2, avanza hasta S5, baja y sube, avanza hasta S6, baja hasta S1 y se conecta la electrólisis 5 s. Después sube hasta S2, retrocede hasta S3 y baja hasta S1 (condiciones iniciales). Con Paro, la grúa regresa a las condiciones iniciales desde cualquier posición. Programar en Grafcet.</p>
 
@@ -1028,7 +1012,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <tr><td>E13</td><td>Bajar</td><td>S1 → E0</td></tr>
 </tbody></table>
 </div>
-<div class="dg"><b><span class="tag g">Grafcet</span>Grúa de electrólisis (lo que pide el examen)</b><div class="scroll" data-r="gr:graf"></div><p><b>Paro (forzado):</b> si se pulsa durante E1 a E10, esas etapas se apagan y se activa E11; la grúa termina el regreso por E11, E12 y E13. Si ya está en E12 o E13, simplemente sigue.</p></div>
+<div class="dg"><b><span class="tag g">Grafcet</span>Grúa de electrólisis</b><div class="scroll" data-r="gr:graf"></div><p><b>Paro (forzado):</b> si se pulsa durante E1 a E10, esas etapas se apagan y se activa E11; la grúa termina el regreso por E11, E12 y E13. Si ya está en E12 o E13, simplemente sigue.</p></div>
 </div>
 
 <h3>Paso 3. Alambrado del PLC</h3>
@@ -1061,7 +1045,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div>
 </section>
 
-<footer class="band"><div class="wrap"><p>Guía de estudio hecha a partir de los enunciados de los exámenes de IE-812. Los tiempos (5 s, 8 s, 3 s, 10 s) salen del enunciado cuando lo dice; donde no, son valores de ejemplo que pueden cambiar. Las direcciones son genéricas: ajústenlas al PLC que use su laboratorio.</p></div></footer>
+<footer class="band"><div class="wrap"><p>Guía de ejercicios de Control de Máquinas Eléctricas. Los tiempos salen del enunciado cuando lo dice; donde no, son valores de ejemplo que pueden cambiar. Las direcciones son genéricas: ajústenlas al PLC que use su laboratorio.</p></div></footer>
 
 <script>
 {
