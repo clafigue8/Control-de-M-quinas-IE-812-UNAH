@@ -49,8 +49,8 @@ nav a:hover,nav a:focus-visible{border-color:var(--red);color:var(--red);outline
 .tag.f{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .scroll,pre{overflow-x:auto}
 .dg .scroll{padding:12px}
-.dg svg{display:block;max-width:none}
-[data-r$=":graf"] svg,.three svg{max-width:100%;height:auto}
+.dg svg{display:block;margin:0 auto}
+.three svg{min-width:0!important}
 .dg>p{padding:0 12px 12px;margin:0;font-size:15px;color:var(--mut)}
 svg text{font-family:Archivo,system-ui,sans-serif;font-size:13px;fill:var(--ink)}
 svg .b{font-weight:700}
@@ -1089,7 +1089,7 @@ const tw=(s,f=13)=>String(s).length*f*0.58;
 const ln=(a,b,c,d,k='w')=>`<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
 const tx=(x,y,s,k='',a='start')=>`<text class="${k}" x="${x}" y="${y}" text-anchor="${a}">${esc(s)}</text>`;
 const pl=p=>`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
-const mk=(W,H,b)=>`<svg viewBox="0 0 ${Math.ceil(W)} ${Math.ceil(H)}" width="${Math.ceil(W)}" height="${Math.ceil(H)}" role="img">${b}</svg>`;
+const mk=(W,H,b)=>`<svg viewBox="0 0 ${Math.ceil(W)} ${Math.ceil(H)}" style="width:100%;height:auto;max-width:${Math.ceil(W*1.3)}px;min-width:${Math.min(Math.ceil(W),520)}px" role="img">${b}</svg>`;
 
 /* expresiones: 'I1' variable, N() NOT, P() flanco, A() AND, O() OR */
 const A=(...x)=>({a:x}),O=(...x)=>({o:x}),N=v=>({n:v}),P=v=>({p:v});
@@ -1522,6 +1522,8 @@ for(const h of [...document.querySelectorAll('main h3')]){
  const n=h.nextElementSibling;if(!n||!(n.tagName==='TABLE'||n.matches('ol.eqs')))continue;
  mk(t,[n],h);h.remove();
 }
+for(const t of document.querySelectorAll('main .two')){const f=t.firstElementChild;if(f&&f.querySelector('details.fold')&&[...f.children].every(c=>c.matches('details.fold,table')))t.style.gridTemplateColumns='minmax(0,1fr)'}
+for(const t of document.querySelectorAll('main .two')){const f=t.firstElementChild;if(f&&f.matches('.dg')&&f.querySelector('[data-r$=":graf"]'))t.style.gridTemplateColumns='minmax(0,3fr) minmax(0,2fr)'}
 for(const tb of [...document.querySelectorAll('main table')]){
  if(tb.closest('details'))continue;
  const th=tb.querySelector('th');if(th&&th.textContent.trim()==='Etapa')mk('Resumen de etapas',[tb],tb);
