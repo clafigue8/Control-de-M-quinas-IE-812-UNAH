@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exámenes IE-812 resueltos</title>
+<meta name="claude:search" content="Guía de estudio con exámenes resueltos de Control de Máquinas Eléctricas: puerta automática, escalera mecánica bidireccional, dos motores con un pulsador, ventiladores, arranque estrella-triángulo, semáforo y análisis de diagramas. Cada ejercicio se explica paso a paso con tabla de entradas y salidas, alambrado del PLC, Grafcet, compuertas lógicas (FBD) y Ladder. Se ve como un cuaderno de planos eléctricos en blanco, negro y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide: clear, technical, patient
+   IDEA a sheet of electrical drawings: each problem is a numbered plate with its plans
+   PICTURE the same marcha-paro circuit drawn in Grafcet, Ladder and compuertas side by side
+   COLOUR white paper, black ink, signal red for steps, comments and what matters; one grey
+   TYPE Archivo expanded 800 for titles + Archivo for text
+   LAYOUT title across the top, three-language plate beneath; plates stack; diagrams scroll sideways on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#121212,#ececec);--mut:light-dark(#5a5a5a,#a8a8a8);--red:light-dark(#e4002b,#ff5468);--line:light-dark(#d6d6d6,#2e2e2e);--soft:light-dark(#f3f3f3,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:112%;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.015em;font-weight:800;font-stretch:112%;margin:0 0 8px;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:30px 0 8px;font-weight:750}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:64ch}
+.top{border-top:10px solid var(--red)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:3px}
+nav a:hover,nav a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.exam{background:var(--ink);color:var(--bg)}
+.exam h2{margin:0}
+.exam p{margin:6px 0 0;opacity:.85}
+.plate{border-top:1px solid var(--line)}
+.no{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-stretch:112%;padding:2px 10px;margin-bottom:10px;font-size:15px}
+.enun{border-left:4px solid var(--ink);padding:6px 0 6px 16px;margin:12px 0 20px;max-width:80ch;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.dg{border:1.5px solid var(--ink);margin:12px 0 20px;background:var(--bg)}
+.dg>b{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1.5px solid var(--ink);font-size:15px}
+.tag{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:2px;background:var(--ink);color:var(--bg)}
+.tag.g{background:var(--red);color:#fff}
+.tag.f{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.scroll,pre{overflow-x:auto}
+.dg .scroll{padding:12px}
+.dg svg{display:block;max-width:none}
+[data-r$=":graf"] svg,.three svg{max-width:100%;height:auto}
+.dg>p{padding:0 12px 12px;margin:0;font-size:15px;color:var(--mut)}
+svg text{font-family:Archivo,system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+svg .b{font-weight:700}
+svg .d{fill:var(--mut);font-size:11px}
+svg .cm{fill:var(--red);font-size:12px;font-weight:600}
+svg .it{font-style:italic;font-size:12px;fill:var(--mut)}
+svg .r{fill:var(--red)}
+svg .w{stroke:var(--ink);stroke-width:1.5;fill:none}
+svg .k{stroke-width:3.4}
+svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+svg .ah{fill:var(--ink)}
+svg .dot{fill:var(--ink)}
+svg .plc{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 18px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px;max-width:80ch}
+.steps>li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:14px}
+ul{max-width:78ch;padding-left:22px}
+li{margin-bottom:5px}
+.eqs{font-variant-numeric:tabular-nums;font-size:15px;padding-left:28px;columns:2 380px;column-gap:40px}
+.eqs li{break-inside:avoid}
+.eqs code,code{font-family:Archivo,system-ui,sans-serif;font-weight:700;background:var(--soft);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+.note{background:var(--soft);border-left:4px solid var(--red);padding:12px 16px;margin:14px 0 18px;max-width:84ch}
+.note p:last-child{margin:0}
+.ok{color:var(--red);font-weight:700}
+.hint{display:none;font-size:13px;color:var(--mut);padding:0 12px 8px}
+@media(max-width:700px){.hint{display:block}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.tt{width:auto;min-width:260px}
+.tt td,.tt th{text-align:center;font-variant-numeric:tabular-nums}
+a{color:var(--red)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Control de Máquinas Eléctricas: los exámenes resueltos</h1>
+<p class="lead">Cada problema de IE-812 (2023 a III-2026) resuelto paso a paso: qué pide, tabla de entradas y salidas, alambrado del PLC y el programa en los tres lenguajes, <b>Grafcet</b>, <b>compuertas lógicas (FBD)</b> y <b>Ladder</b>. Los tres dicen exactamente lo mismo; abajo está primero el ejemplo más sencillo para ver cómo se traduce uno en otro.</p>
+<div class="three">
+ <div class="dg"><b><span class="tag g">Grafcet</span>Marcha y paro de un motor</b><div class="scroll" data-r="mp:graf"></div><p>Etapa 0 = parado. Con marcha (I1) y paro y térmico sin accionar pasa a la etapa 1, que enciende KM1. Paro o térmico la regresan a 0.</p></div>
+ <div class="dg"><b><span class="tag">Ladder</span>Mismo circuito</b><div class="scroll" data-r="mp:lad"></div><p>Marcha en paralelo con el contacto del propio Q1 (auto-retención), en serie con paro y térmico.</p></div>
+ <div class="dg"><b><span class="tag f">Compuertas</span>Mismo circuito</b><div class="scroll" data-r="mp:fbd"></div><p>Paralelo = OR, serie = AND: <code>Q1 = (I1 + Q1) · I2 · I3</code>.</p></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#metodo">Método</a><a href="#puerta">Puerta automática</a><a href="#escalera">Escalera mecánica</a><a href="#motores">Dos motores</a><a href="#ventiladores">Ventiladores</a><a href="#estrella">Estrella-triángulo</a><a href="#analisis">Análisis Ladder</a><a href="#contactos">Contactos a FBD</a><a href="#teoria">Teoría</a><a href="#xor">Compuertas</a><a href="#semaforo">Semáforo</a><a href="#tolvas">Tolvas</a><a href="#robot">Cintas y robot</a><a href="#autotrafo">Autotransformador</a><a href="#tanques">Depósitos</a><a href="#grua">Grúa electrólisis</a>
+</nav>
+
+<section class="band" id="metodo">
+<div class="wrap">
+<h2>El método: siempre los mismos seis pasos</h2>
+<p>Si aprenden este procedimiento, cualquier problema de secuencias del examen sale igual. Todas las soluciones de esta guía lo siguen.</p>
+<div class="two">
+<div>
+<ol class="steps">
+<li><b>Entender el proceso.</b> Anotar qué se mueve (motores, contactores), qué se mide (pulsadores, sensores, finales de carrera, térmicos) y qué se enciende (lámparas).</li>
+<li><b>Tabla de entradas y salidas.</b> Cada elemento que <i>informa</i> es una entrada I; cada elemento que <i>actúa</i> es una salida Q.</li>
+<li><b>Alambrado del PLC.</b> Entradas entre fase y bornes I; bobinas y lámparas entre bornes Q y neutro.</li>
+<li><b>Grafcet.</b> Etapas = estados del proceso (qué hace la máquina). Transiciones = condiciones para cambiar de estado.</li>
+<li><b>Grafcet a Ladder.</b> Una marca M por etapa. Un renglón por transición: <code>etapa anterior · condición</code> → SET a la siguiente y RESET a la anterior. La etapa inicial <code>M0 = /M1 · /M2 · …</code> (se activa sola cuando ninguna otra lo está). Cada salida es el OR de las etapas donde aparece.</li>
+<li><b>Ladder a compuertas.</b> Serie → AND, paralelo → OR, contacto cerrado (NC) → NOT. Cada renglón Ladder es una red de compuertas con la misma salida.</li>
+</ol>
+</div>
+<div>
+<div class="note">
+<p><b>Paros, emergencias y relés térmicos se cablean con contacto cerrado (NC).</b> Si un cable se corta, la máquina para sola. Por eso, en reposo, la entrada del PLC vale 1. En el programa: <code>I2</code> (contacto abierto) significa “no se pulsó paro, puede marchar” y <code>/I2</code> (contacto cerrado) significa “se pulsó paro”.</p>
+</div>
+<ul>
+<li><code>/I2</code> = NOT I2. <code>·</code> = AND. <code>+</code> = OR.</li>
+<li><code>↑I1</code> = flanco ascendente: es 1 solo durante un ciclo, cuando I1 pasa de 0 a 1. En Ladder es el contacto <b>P</b>.</li>
+<li>M = marca interna (relé auxiliar). T = temporizador TON (retardo a la conexión): su contacto se cierra cuando su entrada lleva PT segundos activa, y se abre en cuanto la entrada cae.</li>
+<li>En Grafcet, una flecha corta con <span class="ok">E1</span> debajo significa “va a la etapa 1”. Se usa para no cruzar líneas.</li>
+<li>Direcciones genéricas tipo LOGO! (<code>I1</code>, <code>Q1</code>, <code>M1</code>). En un S7-1200 serían <code>%I0.0</code>, <code>%Q0.0</code>, <code>%M0.1</code>.</li>
+<li>El orden de los renglones importa: el PLC los lee de arriba hacia abajo en cada ciclo.</li>
+</ul>
+</div>
+</div>
+<div class="cols">
+<div class="dg"><b><span class="tag">Ladder</span>Símbolos básicos</b><div class="scroll" data-r="leg:lad"></div></div>
+<div class="dg"><b><span class="tag f">Compuertas</span>Los mismos símbolos en FBD</b><div class="scroll" data-r="leg:fbd"></div><p>En la norma IEC los bloques se dibujan como rectángulos con <b>&amp;</b> (AND), <b>≥1</b> (OR) y <b>1</b> con círculo (NOT); aquí usamos la forma de compuerta del examen. Es lo mismo.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ======================= EXAMEN I-2026 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen I-2026</h2><p>Tres problemas; para cada uno se pide alambrado del PLC y programa. Aquí van los tres lenguajes en cada uno.</p></div></section>
+
+<section class="band plate" id="puerta">
+<div class="wrap">
+<span class="no">Problema 1 (también Examen 2024, problema 1)</span>
+<h2>Puerta corrediza automática de centro comercial</h2>
+<p class="enun">La puerta abre y cierra sola al detectar personas con los sensores s1 y s2 (uno a cada lado). Un motor la mueve; los finales de carrera IL1 e IL2 limitan la apertura y el cierre. Sin presencia, la puerta queda abierta 5 s.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Un solo motor que abre <i>y</i> cierra = motor que gira en los dos sentidos. Necesitamos <b>dos contactores</b>: KM1 (abrir) y KM2 (cerrar), que nunca pueden estar juntos (sería un cortocircuito entre fases): <b>enclavamiento</b>.</li>
+<li>En el dibujo, IL1 está en el extremo del motor, así que <b>IL1 = puerta totalmente abierta</b>; IL2 está en el centro, <b>IL2 = puerta cerrada</b>.</li>
+<li>“5 s sin presencia”: el temporizador solo cuenta mientras s1 y s2 están en 0. Si alguien aparece, se reinicia.</li>
+<li>Seguridad que agregamos (el profesor la valora): si alguien llega mientras la puerta se cierra, la puerta <b>vuelve a abrir</b>.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>s1</td><td>NA</td><td>Sensor de presencia exterior</td></tr>
+<tr><td>I2</td><td>s2</td><td>NA</td><td>Sensor de presencia interior</td></tr>
+<tr><td>I3</td><td>IL1</td><td>NA</td><td>Final de carrera puerta abierta</td></tr>
+<tr><td>I4</td><td>IL2</td><td>NA</td><td>Final de carrera puerta cerrada</td></tr>
+<tr><td>I5</td><td>F1</td><td>NC 95-96</td><td>Relé térmico del motor</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Motor abre</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Motor cierra</td></tr>
+<tr><td>Q3</td><td>H1</td><td>Lámpara</td><td>Falla térmica</td></tr>
+<tr><td>M0–M3</td><td>Marcas</td><td></td><td>Etapas del Grafcet</td></tr>
+<tr><td>T1</td><td>TON</td><td>5 s</td><td>Tiempo abierta sin presencia</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="puerta:wire"></div><p>El contacto NC de KM2 en serie con la bobina KM1 (y viceversa) es el enclavamiento físico: aunque el programa fallara, los dos contactores no pueden cerrar a la vez.</p></div>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Puerta automática</b><div class="scroll" data-r="puerta:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Qué pasa</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Puerta cerrada, en reposo</td><td>Alguien llega: s1 + s2</td></tr>
+<tr><td>E1</td><td>KM1 abre la puerta</td><td>Toca IL1 (abierta)</td></tr>
+<tr><td>E2</td><td>Motor parado; T1 cuenta 5 s solo si no hay nadie</td><td>T1 termina</td></tr>
+<tr><td>E3</td><td>KM2 cierra la puerta</td><td>Toca IL2 → E0, o llega alguien → E1</td></tr>
+</tbody></table>
+<p>De E3 salen dos caminos (divergencia en O): cerrar del todo o reabrir. La reapertura tiene prioridad porque su renglón va primero en el programa.</p>
+<p>El térmico F1 manda todas las etapas a reposo (se ve en el renglón 5 del Ladder).</p>
+</div>
+</div>
+
+<h3>Paso 5. Ecuaciones (salen directo del Grafcet)</h3>
+<ol class="eqs" data-r="puerta:eq"></ol>
+
+<h3>Paso 6. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de la puerta</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="puerta:lad"></div><p>Renglones 1 a 4: una transición cada uno (SET a la etapa nueva, RESET a la vieja). Renglón 6: la etapa inicial se enciende sola cuando ninguna otra está activa, por eso también arranca al energizar el PLC. Renglones 8 y 9: el contacto <code>/Q2</code> en la línea de Q1 (y al revés) es el enclavamiento por programa.</p></div>
+
+<h3>Paso 7. Compuertas lógicas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa, red por red</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="puerta:fbd"></div></div>
+
+<h3>Comprobación: sigan una persona</h3>
+<table class="stack"><thead><tr><th>Evento</th><th>Etapa</th><th>KM1</th><th>KM2</th><th>T1</th></tr></thead><tbody>
+<tr><td>Nadie, puerta cerrada</td><td>E0</td><td>0</td><td>0</td><td>parado</td></tr>
+<tr><td>Llega una persona (s1 = 1)</td><td>E1</td><td>1</td><td>0</td><td>parado</td></tr>
+<tr><td>La puerta toca IL1</td><td>E2</td><td>0</td><td>0</td><td>espera que no haya nadie</td></tr>
+<tr><td>La persona pasa, s1 = s2 = 0</td><td>E2</td><td>0</td><td>0</td><td>cuenta 5 s</td></tr>
+<tr><td>T1 llega a 5 s</td><td>E3</td><td>0</td><td>1</td><td>se reinicia</td></tr>
+<tr><td>Llega otra persona mientras cierra</td><td>E1</td><td>1</td><td>0</td><td>parado</td></tr>
+<tr><td>Si nadie llega: toca IL2</td><td>E0</td><td>0</td><td>0</td><td>parado</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band plate" id="escalera">
+<div class="wrap">
+<span class="no">Problema 2</span>
+<h2>Escalera mecánica bidireccional con sensores de presión P1 y P2</h2>
+<p class="enun">La escalera arranca al pisar un sensor y va hacia el otro sin parar hasta que se active el otro sensor. P1 (arriba) hace bajar; P2 (abajo) hace subir. Mando de arranque, paro y paro de emergencia. Con paro y una persona en la escalera, termina el viaje. La emergencia para siempre. Sin nadie, queda parada. Elementos externos evitan la doble circulación.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Motor trifásico en dos sentidos: <b>KM1 subir</b> y <b>KM2 bajar</b>, con enclavamiento.</li>
+<li>Usamos <b>flancos</b> (<code>↑P1</code>, <code>↑P2</code>) para arrancar: quien acaba de llegar sigue parado sobre el sensor, y sin flanco la escalera arrancaría al revés de inmediato.</li>
+<li><b>Paro normal</b> se memoriza en M10: si la escalera está esperando, para ya; si lleva una persona, para al llegar al otro sensor (por eso “cualquiera de los dos sensores”: el destino puede ser P1 o P2).</li>
+<li><b>Emergencia</b> (hongo NC) y <b>térmico</b>: paran al instante, en cualquier etapa.</li>
+<li><b>Doble circulación:</b> mientras se mueve, el sensor del otro extremo no arranca nada y se enciende H2 “ocupada, espere” en ambos extremos.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NA</td><td>Marcha</td></tr>
+<tr><td>I2</td><td>S2</td><td>NC</td><td>Paro</td></tr>
+<tr><td>I3</td><td>S0</td><td>NC</td><td>Paro de emergencia</td></tr>
+<tr><td>I4</td><td>P1</td><td>NA</td><td>Sensor de presión de arriba</td></tr>
+<tr><td>I5</td><td>P2</td><td>NA</td><td>Sensor de presión de abajo</td></tr>
+<tr><td>I6</td><td>F1</td><td>NC 95-96</td><td>Relé térmico</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Subir</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Bajar</td></tr>
+<tr><td>Q3</td><td>H1</td><td>Lámpara verde</td><td>En servicio, puede pasar</td></tr>
+<tr><td>Q4</td><td>H2</td><td>Lámpara roja</td><td>Ocupada, espere (en ambos extremos)</td></tr>
+<tr><td>M10</td><td>Marca</td><td></td><td>Paro pedido (memoria)</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="esc:wire"></div><p>Buena práctica: además de ir al PLC, un segundo contacto NC del hongo de emergencia corta la alimentación del común de salidas, así la emergencia actúa aunque el PLC falle.</p></div>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Escalera bidireccional</b><div class="scroll" data-r="esc:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Qué pasa</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Escalera parada, fuera de servicio</td><td>Marcha, con paro, emergencia y térmico bien</td></tr>
+<tr><td>E1</td><td>En servicio, esperando; H1 verde</td><td><code>↑P2</code> → subir; <code>↑P1</code> → bajar; M10 → E0</td></tr>
+<tr><td>E2</td><td>KM1 sube; H2 roja</td><td>La persona llega a P1</td></tr>
+<tr><td>E3</td><td>KM2 baja; H2 roja</td><td>La persona llega a P2</td></tr>
+</tbody></table>
+<div class="note"><p><b>Forzado por emergencia y térmico:</b> <code>/S0 + /F1</code> desactiva E1, E2 y E3 desde cualquier punto (renglón 9 del Ladder). Para no llenar el dibujo de flechas, se indica así en vez de dibujar una transición desde cada etapa.</p></div>
+</div>
+</div>
+
+<h3>Paso 5. Ecuaciones</h3>
+<ol class="eqs" data-r="esc:eq"></ol>
+
+<h3>Paso 6. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de la escalera</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="esc:lad"></div><p>Renglón 6: si hay paro pedido cuando la escalera vuelve a E1, la etapa se apaga y M0 queda sola: la escalera para al terminar el viaje, como pide el enunciado. El renglón 2 va antes que el 3: si alguien pisa los dos sensores en el mismo instante, gana subir.</p></div>
+
+<h3>Paso 7. Compuertas lógicas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa, red por red</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="esc:fbd"></div></div>
+</div>
+</section>
+
+<section class="band plate" id="motores">
+<div class="wrap">
+<span class="no">Problema 3</span>
+<h2>Dos motores trifásicos con un solo pulsador de marcha</h2>
+<p class="enun">Los dos motores arrancan desde el mismo pulsador: primera pulsación, motor 1; segunda pulsación, motor 2. Cada motor tiene su protección, su pulsador de paro y su lámpara piloto.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>La clave es <b>contar pulsaciones</b> con un flanco: cada vez que se oprime S1, el PLC genera un pulso <code>M10</code> de un ciclo.</li>
+<li>Con ese pulso: si el motor 1 está parado, arranca el motor 1; si el motor 1 ya gira, arranca el motor 2.</li>
+<li>Si alguien para el motor 1 y deja girar el 2, una nueva pulsación vuelve a arrancar el 1: siempre se arranca “el que sigue”.</li>
+<li>Protección: relé térmico F1 y F2 (NC) a las entradas del PLC <b>y</b> en serie con su bobina. Lámparas piloto H1 y H2: motor en marcha.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NA</td><td>Marcha común</td></tr>
+<tr><td>I2</td><td>S2</td><td>NC</td><td>Paro motor 1</td></tr>
+<tr><td>I3</td><td>S3</td><td>NC</td><td>Paro motor 2</td></tr>
+<tr><td>I4</td><td>F1</td><td>NC 95-96</td><td>Térmico motor 1</td></tr>
+<tr><td>I5</td><td>F2</td><td>NC 95-96</td><td>Térmico motor 2</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Motor 1</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Motor 2</td></tr>
+<tr><td>Q3</td><td>H1</td><td>Lámpara</td><td>Piloto motor 1 en marcha</td></tr>
+<tr><td>Q4</td><td>H2</td><td>Lámpara</td><td>Piloto motor 2 en marcha</td></tr>
+<tr><td>M10</td><td>Marca</td><td></td><td>Pulso de una pulsación</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="mot:wire"></div><p>Cada motor lleva en fuerza su guardamotor o fusibles y su relé térmico; el contacto 95-96 va al PLC y otro en serie con la bobina.</p></div>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Dos motores, un pulsador</b><div class="scroll" data-r="mot:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Motores</th><th>Transiciones</th></tr></thead><tbody>
+<tr><td>E0</td><td>Ninguno</td><td><code>↑S1</code> → E1</td></tr>
+<tr><td>E1</td><td>Solo M1</td><td><code>↑S1</code> → E2; paro o térmico de M1 → E0</td></tr>
+<tr><td>E2</td><td>M1 y M2</td><td>paro de M1 → E3; paro de M2 → E1</td></tr>
+<tr><td>E3</td><td>Solo M2</td><td><code>↑S1</code> → E2; paro de M2 → E0</td></tr>
+</tbody></table>
+<p>Aquí el Grafcet sirve para pensar todos los casos. Como cada motor es simplemente “encendido o apagado”, el Ladder se escribe más corto con auto-retención, sin marcas de etapa, y hace exactamente lo mismo: KM1 activo en E1 y E2, KM2 activo en E2 y E3.</p>
+</div>
+</div>
+
+<h3>Paso 5. Ecuaciones</h3>
+<ol class="eqs" data-r="mot:eq"></ol>
+
+<h3>Paso 6. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de los dos motores</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="mot:lad"></div><p><b>Truco del orden:</b> el renglón del motor 2 va <i>antes</i> que el del motor 1. En la primera pulsación, Q1 todavía vale 0 cuando se lee el renglón 2, así que solo arranca el motor 1. Si se invierte el orden, los dos arrancarían con la misma pulsación.</p></div>
+
+<h3>Paso 7. Compuertas lógicas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa, red por red</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="mot:fbd"></div></div>
+</div>
+</section>
+
+<!-- ======================= EXAMEN II I-2025 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen II, I-2025</h2><p>Ventiladores en lenguaje de bloques, y arranque estrella-triángulo en Grafcet y en Ladder.</p></div></section>
+
+<section class="band plate" id="ventiladores">
+<div class="wrap">
+<span class="no">Problema 1</span>
+<h2>Ventiladores de extracción e inyección con controladores de aire</h2>
+<p class="enun">Dos ventiladores mantienen la presión de una habitación. El controlador Vext vigila el de extracción y Viny el de inyección; cada uno tiene un contacto NA y uno NC que cambian cuando pasa corriente de aire. La inyección no puede funcionar si Vext no detecta aire. Botonera de arranque y paro, lámpara de avería y de funcionamiento normal. Si un sensor detecta falla, el proceso se desactiva después de 8 s. Sin diagrama de fuerza.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Marcha enciende <b>primero la extracción</b>. La inyección solo puede encender cuando <b>Vext = 1</b> (hay aire de extracción): es una condición en serie con KM2.</li>
+<li>Al arrancar, el aire tarda en establecerse, así que el PLC <b>espera hasta 8 s</b> a que ambos sensores confirmen aire. Si no llegan en 8 s, es avería.</li>
+<li>Si en marcha normal se pierde el aire en cualquiera, el sistema vuelve a vigilar con el mismo tiempo de 8 s; si no se recupera, avería y todo se apaga.</li>
+<li>En avería solo queda encendida H1. El paro también sirve de rearme.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NA</td><td>Marcha</td></tr>
+<tr><td>I2</td><td>S2</td><td>NC</td><td>Paro y rearme</td></tr>
+<tr><td>I3</td><td>Vext</td><td>NA</td><td>Hay aire de extracción</td></tr>
+<tr><td>I4</td><td>Viny</td><td>NA</td><td>Hay aire de inyección</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Ventilador de extracción</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Ventilador de inyección</td></tr>
+<tr><td>Q3</td><td>H1</td><td>Lámpara roja</td><td>Avería</td></tr>
+<tr><td>Q4</td><td>H2</td><td>Lámpara verde</td><td>Funcionamiento normal</td></tr>
+<tr><td>T1</td><td>TON</td><td>8 s</td><td>Tiempo para detectar aire</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado (inciso e)</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ven:wire"></div><p>El segundo contacto NA de Vext, en serie con KM2, garantiza por cableado que la inyección no funcione sin aire de extracción.</p></div>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Ventiladores</b><div class="scroll" data-r="ven:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Qué pasa</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Reposo</td><td>Marcha</td></tr>
+<tr><td>E1</td><td>Arranque y vigilancia: KM1; KM2 solo si Vext; T1 cuenta 8 s</td><td>Ambos con aire → E2; 8 s → E3; paro → E0</td></tr>
+<tr><td>E2</td><td>Normal: KM1, KM2, H2</td><td>Falta aire → E1; paro → E0</td></tr>
+<tr><td>E3</td><td>Avería: todo apagado, H1</td><td>Paro (rearme) → E0</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h3>Paso 5. Ecuaciones</h3>
+<ol class="eqs" data-r="ven:eq"></ol>
+
+<h3>Paso 6. Lenguaje de bloques (lo que pide el examen)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Programa de los ventiladores</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ven:fbd"></div><p>Red 9: la compuerta AND con I3 es la condición “inyección solo con aire de extracción”. Red 7: el temporizador se reinicia cada vez que el sistema vuelve a E1.</p></div>
+
+<h3>Paso 7. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ven:lad"></div></div>
+</div>
+</section>
+
+<section class="band plate" id="estrella">
+<div class="wrap">
+<span class="no">Problemas 2 y 3</span>
+<h2>Arranque estrella-triángulo en Grafcet y en Ladder</h2>
+<p class="enun">Problema 2: diseño en Grafcet considerando protecciones, iluminación y arranque-paro con contactores, identificando entradas, salidas y cableado. Problema 3: el mismo proceso en Ladder con el mismo cableado.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>En estrella, cada devanado recibe V/√3, y la corriente y el par de arranque bajan a <b>un tercio</b>. Después de unos segundos se pasa a triángulo, a tensión plena.</li>
+<li>Tres contactores: <b>KM1</b> de línea, <b>KMY</b> que une los finales W2-U2-V2 (estrella) y <b>KMΔ</b> que conecta W2→U1, U2→V1, V2→W1 (triángulo). KMY y KMΔ juntos son un cortocircuito: enclavamiento doble (programa y contactos auxiliares).</li>
+<li>Tiempo en estrella: unos 8 s (se ajusta según la carga). Entre abrir KMY y cerrar KMΔ dejamos una pausa de 100 ms para que se extinga el arco.</li>
+<li>Protecciones: fusibles o interruptor Q0 en fuerza; relé térmico F1 después de KM1, ajustado a 0.58 × In porque por él pasa la corriente de fase; fusible F2 del circuito de mando.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NC</td><td>Paro</td></tr>
+<tr><td>I2</td><td>S2</td><td>NA</td><td>Marcha</td></tr>
+<tr><td>I3</td><td>F1</td><td>NC 95-96</td><td>Relé térmico</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Contactor de línea</td></tr>
+<tr><td>Q2</td><td>KMY</td><td>Bobina</td><td>Contactor estrella</td></tr>
+<tr><td>Q3</td><td>KMΔ</td><td>Bobina</td><td>Contactor triángulo</td></tr>
+<tr><td>Q4</td><td>H1</td><td>Lámpara verde</td><td>Motor en marcha</td></tr>
+<tr><td>(directo)</td><td>H2</td><td>Lámpara roja</td><td>Falla térmica, por el contacto 97-98 de F1</td></tr>
+<tr><td>T1, T2</td><td>TON</td><td>8 s, 100 ms</td><td>Tiempo en estrella, pausa</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd:wire"></div><p>H2 se conecta fuera del PLC: fase → contacto 97-98 de F1 → H2 → neutro.</p></div>
+<table><thead><tr><th>Fuerza</th><th>Conexión</th></tr></thead><tbody>
+<tr><td>KM1</td><td>L1, L2, L3 → F1 → U1, V1, W1</td></tr>
+<tr><td>KMY</td><td>Une W2, U2 y V2 (punto estrella)</td></tr>
+<tr><td>KMΔ</td><td>W2 → L1 (U1), U2 → L2 (V1), V2 → L3 (W1)</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet (problema 2)</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Estrella-triángulo</b><div class="scroll" data-r="yd:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Contactores</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Ninguno</td><td>Marcha con paro y térmico bien</td></tr>
+<tr><td>E1</td><td>KM1 + KMY (estrella), H1, T1</td><td>T1 termina (8 s)</td></tr>
+<tr><td>E2</td><td>Solo KM1 (pausa), H1, T2</td><td>T2 termina (100 ms)</td></tr>
+<tr><td>E3</td><td>KM1 + KMΔ (triángulo), H1</td><td>Paro o térmico</td></tr>
+</tbody></table>
+<p>Paro o térmico regresan a E0 desde cualquier etapa: en E1 y E2 está dibujado con flechas de renvío.</p>
+</div>
+</div>
+
+<h3>Paso 5. Ecuaciones</h3>
+<ol class="eqs" data-r="yd:eq"></ol>
+
+<h3>Paso 6. Ladder (problema 3), sacado del Grafcet</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Estrella-triángulo por etapas</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd:lad"></div></div>
+<p>Si el profesor acepta la versión clásica, sin etapas, el mismo arranque se escribe en cuatro renglones. Es la traducción directa del circuito de contactores:</p>
+<div class="dg"><b><span class="tag">Ladder</span>Versión directa, con auto-retención</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd2:lad"></div><p>Aquí no hay pausa: KMY abre y KMΔ cierra en el mismo ciclo, y el enclavamiento por contactos auxiliares da el pequeño retardo físico.</p></div>
+
+<h3>Paso 7. Compuertas lógicas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Versión por etapas</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="yd:fbd"></div></div>
+</div>
+</section>
+
+<!-- ======================= EXAMEN 2024 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen 22/11/2024</h2><p>Puerta automática en Grafcet, análisis de un diagrama de escalera y conversión de un circuito de contactos a bloques.</p></div></section>
+
+<section class="band plate">
+<div class="wrap">
+<span class="no">Problema 1</span>
+<h2>Puerta automática en Grafcet</h2>
+<p>Es el mismo problema 1 del examen I-2026. La respuesta completa (Grafcet, explicación de etapas, Ladder y compuertas) está en <a href="#puerta">Puerta corrediza automática</a>. Para este examen basta con la tabla de entradas y salidas y el Grafcet de esa sección.</p>
+</div>
+</section>
+
+<section class="band plate" id="analisis">
+<div class="wrap">
+<span class="no">Problema 2</span>
+<h2>Análisis de un diagrama de escalera</h2>
+<div class="two">
+<div class="dg"><b><span class="tag">Ladder</span>Diagrama del examen, redibujado</b><div class="scroll" data-r="an:lad"></div><p>Los dos primeros renglones alimentan la misma bobina x, así que están en paralelo.</p></div>
+<div>
+<h3>Cómo leerlo</h3>
+<p>Primero se escriben las ecuaciones (serie = AND, paralelo = OR, contacto cerrado = NOT):</p>
+<ul>
+<li><code>x = /a · b · c + a · (/x + /c)</code></li>
+<li><code>a = a · b · x</code></li>
+<li><code>b = /a + c</code></li>
+</ul>
+<p>Lo importante: <b>a, b y x tienen bobina</b>, así que son relés (salidas), no entradas. Sus contactos son contactos auxiliares de esos mismos relés. La única señal que viene de afuera es <b>c</b>.</p>
+</div>
+</div>
+
+<h3>a) Circuito de contactos equivalente y funcionamiento (14 %)</h3>
+<div class="dg"><b><span class="tag">Contactos</span>Circuito con relés KX, KA, KB y pulsador S1 (= c)</b><div class="scroll" data-r="an2:lad"></div></div>
+<ol class="steps">
+<li><b>Al energizar,</b> todos los relés están en reposo (a = b = x = 0).</li>
+<li><b>Renglón de b:</b> <code>/a</code> está cerrado, así que <b>KB se energiza enseguida y se queda energizado</b>.</li>
+<li><b>Renglón de a:</b> la única forma de energizar KA pasa por su propio contacto a, que está abierto. Como no hay otra rama de arranque, <b>KA nunca se energiza</b>. (Es como una auto-retención sin botón de marcha.)</li>
+<li><b>Renglón de x:</b> como a = 0, la rama de abajo nunca conduce y queda <code>x = b · c = c</code>. <b>KX se energiza mientras se pulsa c</b> y cae al soltarlo.</li>
+<li><b>Conclusión:</b> el circuito se comporta como <code>b = 1</code> siempre y <code>x = c</code>. Observen además que si KA pudiera activarse, la rama <code>a · /x</code> haría oscilar a KX (su propio contacto NC lo apagaría y lo volvería a encender): un error de diseño que conviene mencionar.</li>
+</ol>
+
+<h3>b) Entradas y salidas (9 %)</h3>
+<table class="stack"><thead><tr><th>Señal</th><th>Tipo</th><th>Dirección PLC</th><th>Elemento</th></tr></thead><tbody>
+<tr><td>c</td><td>Entrada</td><td>I1</td><td>Pulsador S1, NA</td></tr>
+<tr><td>x</td><td>Salida</td><td>Q1</td><td>Relé o carga KX</td></tr>
+<tr><td>a</td><td>Salida</td><td>Q2</td><td>Relé o carga KA</td></tr>
+<tr><td>b</td><td>Salida</td><td>Q3</td><td>Relé o carga KB</td></tr>
+</tbody></table>
+<p>Si a, b o x solo se usan dentro del programa, también podrían ser marcas M; el diagrama los dibuja como bobinas, así que los tratamos como salidas.</p>
+
+<h3>c) Diagrama de conexiones del PLC (10 %)</h3>
+<div class="two">
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC</b><div class="scroll" data-r="an:wire"></div></div>
+<div>
+<div class="dg"><b><span class="tag">Ladder</span>Programa con direcciones del PLC</b><div class="scroll" data-r="anp:lad"></div></div>
+</div>
+</div>
+<div class="cols">
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa</b><div class="scroll" data-r="anp:fbd"></div></div>
+<div class="dg"><b><span class="tag g">Grafcet</span>Por qué aquí es de una sola etapa</b><div class="scroll" data-r="an:graf"></div><p>Este circuito no tiene secuencia: no pasa de un estado a otro, solo calcula salidas a partir de c. En Grafcet eso es una sola etapa con <b>acciones condicionadas</b>: b siempre, x mientras c = 1.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band plate" id="contactos">
+<div class="wrap">
+<span class="no">Problema 3</span>
+<h2>Del circuito de contactos al lenguaje de bloques: es un arranque estrella-triángulo</h2>
+<h3>Paso 1. Leer el circuito</h3>
+<ul>
+<li><b>F1</b> es el relé térmico con dos contactos: 95-96 (NC) en serie con todo el mando, y 97-98 (NA) que enciende <b>L1</b> cuando dispara. L1 es la lámpara de falla.</li>
+<li><b>S1 STOP</b> (NC) y <b>S2 START</b> (NA) con el contacto <b>KM1</b> en paralelo: marcha-paro con auto-retención.</li>
+<li>Después del nodo de auto-retención cuelgan cuatro ramas: <b>KM1</b>, el temporizador <b>T1</b>, <b>KM2</b> y <b>KM3</b>.</li>
+<li>Por la numeración: el contacto de T1 que alimenta a KM2 es <b>67-68, NA temporizado</b> (cierra al terminar el tiempo); el que alimenta a KM3 es <b>55-56, NC temporizado</b> (abre al terminar). Entonces <b>KM3 = estrella</b> (primero) y <b>KM2 = triángulo</b> (después).</li>
+<li>KM3 NC en la rama de KM2 y KM2 NC en la rama de KM3: <b>enclavamiento</b>.</li>
+</ul>
+
+<h3>Paso 2. Ecuaciones</h3>
+<ol class="eqs" data-r="ct:eq"></ol>
+
+<h3>Paso 3. Lenguaje de bloques (lo que pide el examen)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Circuito convertido a FBD</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="ct:fbd"></div></div>
+
+<div class="cols">
+<div>
+<h3>Paso 4. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Mismo circuito en el PLC</b><div class="scroll" data-r="ct:lad"></div></div>
+</div>
+<div>
+<h3>Paso 5. Grafcet</h3>
+<div class="dg"><b><span class="tag g">Grafcet</span>Secuencia del circuito</b><div class="scroll" data-r="ct:graf"></div></div>
+</div>
+</div>
+
+<div class="two">
+<div>
+<h3>Entradas y salidas, y alambrado</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>F1 (95-96, NC)</td><td>Térmico</td></tr>
+<tr><td>I2</td><td>S1 (NC)</td><td>STOP</td></tr>
+<tr><td>I3</td><td>S2 (NA)</td><td>START</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Línea</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Triángulo</td></tr>
+<tr><td>Q3</td><td>KM3</td><td>Estrella</td></tr>
+<tr><td>Q4</td><td>L1</td><td>Lámpara de falla térmica</td></tr>
+</tbody></table>
+</div>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC</b><div class="scroll" data-r="ct:wire"></div></div>
+</div>
+
+<h3>Descripción del funcionamiento</h3>
+<div class="note"><p>Al pulsar <b>START</b> se energiza KM1, que se auto-retiene. Al mismo tiempo se energizan T1 y, por el contacto 55-56 de T1 todavía cerrado, <b>KM3: el motor arranca en estrella</b>. Al cumplirse el tiempo de T1, el contacto 55-56 abre (cae KM3) y el 67-68 cierra: <b>entra KM2 y el motor queda en triángulo</b>. Los contactos NC de KM2 y KM3 impiden que los dos entren a la vez. <b>STOP</b> o el disparo del térmico desenergizan todo; si dispara el térmico, su contacto 97-98 enciende la lámpara <b>L1</b>.</p></div>
+</div>
+</section>
+
+<!-- ======================= EXAMEN III-2023 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen III-2023</h2><p>Teoría de Grafcet y bloques, un circuito de compuertas y un semáforo con PLC.</p></div></section>
+
+<section class="band plate" id="teoria">
+<div class="wrap">
+<span class="no">Problemas 1 y 2</span>
+<h2>Teoría: qué es Grafcet y qué es el lenguaje de bloques</h2>
+<div class="cols">
+<div>
+<h3>1. Lenguaje Grafcet (10 %)</h3>
+<p><b>Grafcet</b> (Gráfico Funcional de Control Etapa-Transición, norma IEC 60848; en IEC 61131-3 se llama SFC) describe un automatismo <b>secuencial</b> como una serie de estados, llamados etapas, que se activan uno tras otro cuando se cumplen condiciones.</p>
+<table class="stack"><thead><tr><th>Componente</th><th>Qué es</th></tr></thead><tbody>
+<tr><td>Etapa inicial</td><td>Cuadro doble. Está activa al arrancar el sistema.</td></tr>
+<tr><td>Etapa</td><td>Cuadro numerado. Un estado estable del proceso.</td></tr>
+<tr><td>Acción</td><td>Rectángulo a la derecha de la etapa: lo que se hace mientras está activa. Puede ser continua, condicionada, temporizada o memorizada (S/R).</td></tr>
+<tr><td>Transición</td><td>Barra horizontal entre dos etapas.</td></tr>
+<tr><td>Receptividad</td><td>Condición lógica escrita junto a la transición; cuando es verdadera, se pasa a la etapa siguiente.</td></tr>
+<tr><td>Arcos o enlaces</td><td>Líneas que unen etapas y transiciones; se leen de arriba hacia abajo y llevan flecha cuando suben.</td></tr>
+<tr><td>Divergencia en O</td><td>Línea simple: se elige un solo camino (selección).</td></tr>
+<tr><td>Divergencia en Y</td><td>Doble línea: varios caminos se activan a la vez (simultaneidad).</td></tr>
+</tbody></table>
+<p><b>Reglas de evolución:</b> (1) al inicio solo están activas las etapas iniciales; (2) una transición se franquea si su etapa anterior está activa y su receptividad es verdadera; (3) al franquearla se activan las etapas siguientes y se desactivan las anteriores; (4) transiciones franqueables a la vez se franquean a la vez; (5) si una etapa debe activarse y desactivarse al mismo tiempo, queda activa.</p>
+</div>
+<div>
+<h3>2. Lenguaje de bloques, FBD (10 %)</h3>
+<p>El <b>diagrama de bloques de funciones</b> (FBD, norma IEC 61131-3) es un lenguaje gráfico en el que el programa se dibuja como bloques unidos por líneas, igual que un circuito de compuertas digitales. Las señales entran por la izquierda y salen por la derecha.</p>
+<table class="stack"><thead><tr><th>Componente</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Variables</td><td>Entradas I, salidas Q, marcas M</td></tr>
+<tr><td>Funciones lógicas</td><td>AND, OR, NOT, XOR, NAND, NOR</td></tr>
+<tr><td>Biestables</td><td>SR (set dominante), RS (reset dominante)</td></tr>
+<tr><td>Detectores de flanco</td><td>R_TRIG (subida), F_TRIG (bajada)</td></tr>
+<tr><td>Temporizadores</td><td>TON (a la conexión), TOF (a la desconexión), TP (impulso)</td></tr>
+<tr><td>Contadores</td><td>CTU, CTD, CTUD</td></tr>
+<tr><td>Otros</td><td>Comparadores, aritmética, conexiones y negación (círculo en una entrada o salida)</td></tr>
+</tbody></table>
+<p>Los símbolos dibujados y su equivalente en Ladder están en <a href="#metodo">El método</a>. El Grafcet del <a href="#semaforo">semáforo</a> es un buen ejemplo completo de etapa inicial, acciones temporizadas y un ciclo que se repite.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band plate" id="xor">
+<div class="wrap">
+<span class="no">Problema 3</span>
+<h2>Circuito de compuertas: es un O-exclusivo (XOR)</h2>
+<div class="two">
+<div class="dg"><b><span class="tag f">Compuertas</span>El diagrama del examen</b><div class="scroll" data-r="xor:fbd"></div></div>
+<div>
+<h3>Paso a paso</h3>
+<ol class="steps">
+<li>AND de arriba: entra A directo y B pasando por el NOT: <code>A · /B</code>.</li>
+<li>AND de abajo: entra A por el NOT y B directo: <code>/A · B</code>.</li>
+<li>La OR suma las dos: <code>X = A · /B + /A · B = A ⊕ B</code>.</li>
+<li>Se lee: <b>X vale 1 cuando A y B son distintos</b>.</li>
+</ol>
+<h3>a) Tabla de verdad (5 %)</h3>
+<table class="tt"><thead><tr><th>A</th><th>B</th><th>A·/B</th><th>/A·B</th><th>X</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+</tbody></table>
+<h3>b) Ecuación booleana (5 %)</h3>
+<p><code>X = A·B̅ + A̅·B = A ⊕ B</code></p>
+</div>
+</div>
+<div class="cols">
+<div class="dg"><b><span class="tag">Ladder</span>El mismo circuito</b><div class="scroll" data-r="xor:lad"></div><p>Dos ramas en paralelo (OR); en cada una, un contacto abierto y uno cerrado en serie (AND con NOT). Es el clásico circuito de “conmutador de escalera”: la lámpara cambia con cualquiera de los dos interruptores.</p></div>
+<div class="dg"><b><span class="tag g">Grafcet</span>Una sola etapa</b><div class="scroll" data-r="xor:graf"></div><p>Un circuito combinacional no tiene secuencia; en Grafcet queda como una etapa permanente con una acción condicionada.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band plate" id="semaforo">
+<div class="wrap">
+<span class="no">Problema 4</span>
+<h2>Semáforo de una cara: amarilla, roja, verde y se repite</h2>
+<p class="enun">Al arrancar enciende la amarilla; después de un tiempo se apaga y enciende la roja; luego la verde; luego vuelve a la amarilla, hasta que se apague el semáforo. Mecanismo de encendido y apagado, lámparas de bajo consumo, todo a 120 V, PLC de 6 entradas y 4 salidas.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Es una secuencia pura de tiempos: tres etapas que se repiten. Elegimos <b>amarilla 3 s, roja 10 s, verde 10 s</b> (el enunciado no los da; son valores de ejemplo y se cambian en el PT de cada TON).</li>
+<li>Encendido y apagado: pulsador de marcha S1 (NA) y de paro S2 (NC). El paro apaga todo en cualquier momento.</li>
+<li>Lámparas de bajo consumo a 120 VAC: van directo a las salidas a relé del PLC, sin contactores.</li>
+<li>Usamos 2 de las 6 entradas y 3 de las 4 salidas; Q4 queda de reserva.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NA</td><td>Encender semáforo</td></tr>
+<tr><td>I2</td><td>S2</td><td>NC</td><td>Apagar semáforo</td></tr>
+<tr><td>Q1</td><td>H1</td><td>Lámpara</td><td>Roja</td></tr>
+<tr><td>Q2</td><td>H2</td><td>Lámpara</td><td>Amarilla</td></tr>
+<tr><td>Q3</td><td>H3</td><td>Lámpara</td><td>Verde</td></tr>
+<tr><td>Q4</td><td></td><td></td><td>Reserva</td></tr>
+<tr><td>T1, T2, T3</td><td>TON</td><td>3, 10, 10 s</td><td>Tiempo de cada color</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>c) Alambrado del PLC (10 %)</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, 6 entradas, 4 salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:wire"></div></div>
+</div>
+</div>
+
+<h3>b) Grafcet (20 %)</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Semáforo</b><div class="scroll" data-r="sem:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Lámpara</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Apagado</td><td>S1 (con S2 sin pulsar)</td></tr>
+<tr><td>E1</td><td>Amarilla, T1 = 3 s</td><td>T1 → E2</td></tr>
+<tr><td>E2</td><td>Roja, T2 = 10 s</td><td>T2 → E3</td></tr>
+<tr><td>E3</td><td>Verde, T3 = 10 s</td><td>T3 → vuelve a E1 (ciclo)</td></tr>
+</tbody></table>
+<p>La flecha que sube de E3 a E1 es lo que hace que el ciclo se repita. El paro (<code>/S2</code>) lleva a E0 desde cualquier etapa.</p>
+</div>
+</div>
+
+<h3>Ecuaciones</h3>
+<ol class="eqs" data-r="sem:eq"></ol>
+
+<h3>a) Ladder (20 %)</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa del semáforo</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:lad"></div><p>Cada temporizador solo cuenta mientras su etapa está activa; al cambiar de etapa se reinicia solo. Por eso la amarilla dura 3 s cada vez que el ciclo vuelve.</p></div>
+
+<h3>a) Lenguaje de bloques (la otra opción del inciso a)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Programa del semáforo</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="sem:fbd"></div></div>
+</div>
+</section>
+
+<!-- ======================= EXAMEN II-2026 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen II-2026</h2><p>Tolvas con cinta reversible (Ladder), cintas con robot (Grafcet) y arranque por autotransformador (bloques). En cada uno: la “película” del Ladder, paso a paso, y sus ecuaciones.</p></div></section>
+
+<section class="band plate" id="tolvas">
+<div class="wrap">
+<span class="no">Problema 1</span>
+<h2>Tres tolvas, una cinta reversible y dos recipientes</h2>
+<p class="enun">Tolvas A, B y C vierten sobre una cinta que gira a la izquierda o a la derecha. BR1 (a la derecha) se llena con A y B al pulsar M1; BR2 (a la izquierda) se llena con B y C al pulsar M2. Cada recipiente tiene sensor de llenado (S1, S2). Nunca pueden accionarse los tres productos. Electroválvulas Da, Db y Dc.</p>
+
+<div class="note"><p><b>Ojo con los nombres:</b> en este examen <b>M1 y M2 son pulsadores</b> (cosas físicas con cable), no marcas. Para no confundirlas, los pulsadores entran por <code>I1</code> e <code>I2</code>, y las memorias internas se llaman <code>M10</code> (“estoy llenando BR1”) y <code>M20</code> (“estoy llenando BR2”).</p></div>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>BR1 está a la <b>derecha</b>: para llenarlo, la cinta gira a la derecha (KM1) y se abren <b>Da y Db</b>.</li>
+<li>BR2 está a la <b>izquierda</b>: la cinta gira a la izquierda (KM2) y se abren <b>Db y Dc</b>.</li>
+<li>“Nunca los tres productos”: si se llenan los dos recipientes a la vez, se abrirían A, B y C, y además la cinta tendría que girar para los dos lados. Por eso <b>las dos memorias se bloquean entre sí</b>: mientras se llena uno, el otro pulsador no hace nada.</li>
+<li>El llenado termina solo cuando el sensor del recipiente detecta que está lleno. Agregamos paro y térmico de la cinta por seguridad.</li>
+<li>Las válvulas solo abren si la cinta ya se mueve en el sentido correcto: así nunca cae producto sobre una cinta parada.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>Pulsador M1</td><td>NA</td><td>Llenar BR1 (A y B)</td></tr>
+<tr><td>I2</td><td>Pulsador M2</td><td>NA</td><td>Llenar BR2 (B y C)</td></tr>
+<tr><td>I3</td><td>S1</td><td>NA</td><td>BR1 lleno</td></tr>
+<tr><td>I4</td><td>S2</td><td>NA</td><td>BR2 lleno</td></tr>
+<tr><td>I5</td><td>S0</td><td>NC</td><td>Paro</td></tr>
+<tr><td>I6</td><td>F1</td><td>NC 95-96</td><td>Térmico del motor de la cinta</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Cinta a la derecha (hacia BR1)</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Cinta a la izquierda (hacia BR2)</td></tr>
+<tr><td>Q3</td><td>Da</td><td>Electroválvula</td><td>Tolva A</td></tr>
+<tr><td>Q4</td><td>Db</td><td>Electroválvula</td><td>Tolva B</td></tr>
+<tr><td>Q5</td><td>Dc</td><td>Electroválvula</td><td>Tolva C</td></tr>
+<tr><td>M10, M20</td><td>Marcas</td><td></td><td>Llenando BR1, llenando BR2</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="tol:wire"></div></div>
+</div>
+</div>
+
+<h3>Paso 4. Ladder (lo que pide el examen)</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de las tolvas</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="tol:lad"></div><p>Renglones 1 y 2: son marcha-paro con auto-retención, igual que el del motor del inicio de la página. El “paro” de cada uno es el sensor de lleno, y el contacto cerrado de la otra memoria es el bloqueo.</p></div>
+
+<h3>Paso 5. Ecuaciones</h3>
+<ol class="eqs" data-r="tol:eq"></ol>
+
+<h3>Paso 6. La película del Ladder</h3>
+<table class="stack"><thead><tr><th>Paso</th><th>Qué pasa afuera</th><th>Qué renglón se cumple</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>1</td><td>Todo en reposo, recipientes vacíos</td><td>Ninguno</td><td>M10 = M20 = 0; cinta parada, válvulas cerradas</td></tr>
+<tr><td>2</td><td>El operador pulsa M1 (I1 = 1)</td><td>R1: I1 y BR1 no lleno y paro bien y M20 = 0</td><td><b>M10 = 1</b></td></tr>
+<tr><td>3</td><td>(mismo ciclo del PLC)</td><td>R3, R5 y R6</td><td><b>KM1</b>: cinta a la derecha; <b>Da y Db</b> abren. Caen A y B hacia BR1</td></tr>
+<tr><td>4</td><td>Suelta el pulsador M1</td><td>R1 sigue pasando por el contacto M10 (auto-retención)</td><td>Todo sigue igual</td></tr>
+<tr><td>5</td><td>Alguien pulsa M2 mientras se llena BR1</td><td>R2 <b>no</b> se cumple: el contacto /M10 está abierto</td><td>No pasa nada: nunca A, B y C juntos, ni la cinta en dos sentidos</td></tr>
+<tr><td>6</td><td>BR1 se llena: S1 = 1</td><td>R1 se corta en /I3</td><td><b>M10 = 0</b>: cinta para, Da y Db cierran</td></tr>
+<tr><td>7</td><td>Pulsa M2 (I2 = 1)</td><td>R2, luego R4, R6 y R7</td><td><b>M20 = 1</b>, <b>KM2</b> cinta a la izquierda, <b>Db y Dc</b> abren</td></tr>
+<tr><td>8</td><td>BR2 se llena: S2 = 1</td><td>R2 se corta en /I4</td><td>Todo para</td></tr>
+<tr><td>9</td><td>Paro o térmico en cualquier momento</td><td>I5 o I6 pasan a 0 y cortan R1 y R2</td><td>Todo para de inmediato</td></tr>
+</tbody></table>
+<p>Mejora opcional: dejar la cinta girando unos segundos más después de cerrar las válvulas (con un TOF), para que el producto que quedó sobre la cinta termine de caer en el recipiente.</p>
+</div>
+</section>
+
+<section class="band plate" id="robot">
+<div class="wrap">
+<span class="no">Problema 2</span>
+<h2>Dos cintas, un robot y un palet de 4 cajas</h2>
+<p class="enun">Con Marcha inicia el proceso. Por la cinta 1 llegan cajas; al detectar una caja, el autómata para la cinta y activa el programa del robot (una bobina). Cuando el robot ha colocado 4 cajas en el palet, la cinta 2 funciona 10 s. Al final todo vuelve a su posición inicial.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Es una secuencia, por eso el profesor pidió Grafcet: esperar caja → robot → (¿ya son 4?) → cinta 2 → volver al inicio.</li>
+<li>Para contar cajas se usa un <b>contador CTU</b> (cuenta hacia arriba). Cada vez que el robot termina una caja suma 1. Cuando llega a 4 (su valor PV), su contacto <code>C1</code> se cierra.</li>
+<li>El PLC necesita saber cuándo el robot terminó de colocar la caja: suponemos que el robot da una señal de <b>fin de ciclo</b> (I4). Es lo normal en un robot industrial.</li>
+<li>“Todo vuelve a su posición anterior”: después de los 10 s regresa a E0 y el contador se pone en 0. Si el profesor quiere que siga trabajando sin volver a pulsar Marcha, la flecha final va a E1 en vez de E0.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NA</td><td>Marcha</td></tr>
+<tr><td>I2</td><td>S2</td><td>NC</td><td>Paro</td></tr>
+<tr><td>I3</td><td>B1</td><td>NA</td><td>Detector de proximidad (hay caja)</td></tr>
+<tr><td>I4</td><td>Robot</td><td>NA</td><td>Fin de ciclo del robot</td></tr>
+<tr><td>I5</td><td>F1</td><td>NC</td><td>Térmico cinta 1</td></tr>
+<tr><td>I6</td><td>F2</td><td>NC</td><td>Térmico cinta 2</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Cinta 1</td></tr>
+<tr><td>Q2</td><td>Robot</td><td>Bobina</td><td>Ejecutar programa del robot</td></tr>
+<tr><td>Q3</td><td>KM2</td><td>Bobina</td><td>Cinta 2</td></tr>
+<tr><td>Q4</td><td>H1</td><td>Lámpara</td><td>Proceso en marcha</td></tr>
+<tr><td>C1</td><td>CTU</td><td>PV = 4</td><td>Cuenta cajas</td></tr>
+<tr><td>T1</td><td>TON</td><td>10 s</td><td>Tiempo de la cinta 2</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="rob:wire"></div></div>
+</div>
+</div>
+
+<h3>Paso 4. Grafcet (lo que pide el examen)</h3>
+<div class="two">
+<div class="dg"><b><span class="tag g">Grafcet</span>Cintas y robot</b><div class="scroll" data-r="rob:graf"></div></div>
+<div>
+<table class="stack"><thead><tr><th>Etapa</th><th>Qué pasa</th><th>Sale cuando</th></tr></thead><tbody>
+<tr><td>E0</td><td>Reposo, contador en 0</td><td>Marcha</td></tr>
+<tr><td>E1</td><td>Cinta 1 trae cajas</td><td>El detector ve una caja</td></tr>
+<tr><td>E2</td><td>Cinta 1 parada, robot trabajando</td><td>Robot termina: si C1 &lt; 4 → E1; si C1 = 4 → E3</td></tr>
+<tr><td>E3</td><td>Cinta 2 se lleva el palet, T1 = 10 s</td><td>T1 termina → E0</td></tr>
+</tbody></table>
+<p>De E2 salen dos caminos (divergencia en O): el contador decide cuál se toma. El paro y los térmicos llevan todo a E0 desde cualquier etapa (renglón 7).</p>
+</div>
+</div>
+
+<h3>Paso 5. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de cintas y robot</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="rob:lad"></div><p>El renglón 3 (contar) va <b>antes</b> que el 4 y el 5: así, cuando el robot termina la cuarta caja, el contador ya vale 4 en ese mismo ciclo y el programa elige bien el camino.</p></div>
+
+<h3>Paso 6. Ecuaciones</h3>
+<ol class="eqs" data-r="rob:eq"></ol>
+
+<h3>Paso 7. La película del Ladder</h3>
+<table class="stack"><thead><tr><th>Paso</th><th>Qué pasa afuera</th><th>Qué renglón se cumple</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>1</td><td>Todo quieto</td><td>R8 (ninguna etapa) y R9</td><td><b>M0 = 1</b>, contador C1 = 0</td></tr>
+<tr><td>2</td><td>Pulsan Marcha</td><td>R1</td><td><b>M1 = 1</b>; R11 enciende <b>KM1</b> (cinta 1 avanza) y R14 el piloto H1</td></tr>
+<tr><td>3</td><td>Una caja llega al detector (I3 = 1)</td><td>R2</td><td><b>M2 = 1</b>, M1 = 0: la cinta 1 para y R12 activa el <b>robot</b></td></tr>
+<tr><td>4</td><td>El robot coloca la caja y avisa (I4 = 1)</td><td>R3 cuenta; R4 se cumple porque C1 aún no llega a 4</td><td>C1 = 1; vuelve a <b>M1</b>: la cinta 1 arranca otra vez</td></tr>
+<tr><td>5</td><td>Cajas 2 y 3</td><td>Se repiten los pasos 3 y 4</td><td>C1 = 2, luego C1 = 3</td></tr>
+<tr><td>6</td><td>El robot termina la cuarta caja</td><td>R3 sube C1 a 4 y su contacto se cierra; ahora se cumple R5 en vez de R4</td><td><b>M3 = 1</b>: R13 enciende <b>KM2</b> (cinta 2) y R10 arranca T1</td></tr>
+<tr><td>7</td><td>Pasan 10 s</td><td>R6</td><td>M3 = 0, todo apagado; R8 enciende M0 y R9 pone el contador en 0: <b>vuelve al inicio</b></td></tr>
+<tr><td>8</td><td>Paro o térmico en cualquier momento</td><td>R7</td><td>Se apagan todas las etapas</td></tr>
+</tbody></table>
+
+<h3>Paso 8. Compuertas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="rob:fbd"></div></div>
+</div>
+</section>
+
+<section class="band plate" id="autotrafo">
+<div class="wrap">
+<span class="no">Problema 3</span>
+<h2>Arranque a tensión reducida con autotransformador de 50% y 65%</h2>
+<p class="enun">Motor trifásico arrancado con un autotransformador con derivaciones de 50% y 65%, con circuito de fuerza, control por PLC, protecciones y lámparas piloto. Arrancar usando las dos derivaciones.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>El autotransformador baja la tensión del motor durante el arranque. Con la toma de <b>50%</b>, la corriente que toma de la red baja a la cuarta parte (0.5² = 0.25); con <b>65%</b>, a 0.42. Por eso se arranca en tres escalones: <b>50% → 65% → 100%</b>.</li>
+<li>Contactores: <b>KM1</b> alimenta el autotransformador desde la red, <b>KM2</b> cierra su estrella (neutro), <b>KM3</b> conecta el motor a la toma de 50%, <b>KM4</b> a la de 65% y <b>KM5</b> conecta el motor directo a la red.</li>
+<li>Enclavamientos obligatorios: <b>KM3 con KM4</b> (si se cierran juntos ponen en corto una parte del devanado) y <b>KM5 con KM1</b> (no se puede tener el motor directo a la red con el autotransformador conectado de esta forma).</li>
+<li>Tiempos de ejemplo: 5 s en cada toma (se ajustan según la carga).</li>
+<li>Protecciones: interruptor o fusibles Q0 en fuerza, relé térmico F1 del motor (ajustado a la In del motor), fusible del mando. Pilotos: H1 en marcha (verde), H2 falla térmica (roja).</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>S1</td><td>NC</td><td>Paro</td></tr>
+<tr><td>I2</td><td>S2</td><td>NA</td><td>Marcha</td></tr>
+<tr><td>I3</td><td>F1</td><td>NC 95-96</td><td>Relé térmico</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>Alimentación del autotransformador</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>Estrella del autotransformador</td></tr>
+<tr><td>Q3</td><td>KM3</td><td>Bobina</td><td>Motor en toma 50%</td></tr>
+<tr><td>Q4</td><td>KM4</td><td>Bobina</td><td>Motor en toma 65%</td></tr>
+<tr><td>Q5</td><td>KM5</td><td>Bobina</td><td>Motor directo a la red (100%)</td></tr>
+<tr><td>Q6</td><td>H1</td><td>Lámpara verde</td><td>Motor en marcha</td></tr>
+<tr><td>Q7</td><td>H2</td><td>Lámpara roja</td><td>Falla térmica</td></tr>
+<tr><td>T1, T2</td><td>TON</td><td>5 s, 5 s</td><td>Tiempo en 50% y en 65%</td></tr>
+</tbody></table>
+<table><thead><tr><th>Fuerza</th><th>Conexión</th></tr></thead><tbody>
+<tr><td>Q0</td><td>Red L1, L2, L3 → interruptor o fusibles</td></tr>
+<tr><td>KM1</td><td>Red → entradas (100%) del autotransformador</td></tr>
+<tr><td>KM2</td><td>Une los tres extremos del autotransformador (neutro de la estrella)</td></tr>
+<tr><td>KM3</td><td>Tomas de 50% → F1 → motor U, V, W</td></tr>
+<tr><td>KM4</td><td>Tomas de 65% → F1 → motor U, V, W</td></tr>
+<tr><td>KM5</td><td>Red → F1 → motor U, V, W (directo)</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:wire"></div><p>Los contactos NC auxiliares en serie con KM3, KM4 y KM5 son los enclavamientos físicos.</p></div>
+</div>
+</div>
+
+<h3>Paso 4. Lenguaje de bloques (lo que pide el examen)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Programa del autotransformador</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:fbd"></div></div>
+
+<h3>Paso 5. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="at:lad"></div><p>Son las mismas tres etapas que el estrella-triángulo de I-2025, solo cambian los contactores que se encienden en cada una.</p></div>
+
+<h3>Paso 6. Ecuaciones</h3>
+<ol class="eqs" data-r="at:eq"></ol>
+
+<h3>Paso 7. La película del Ladder</h3>
+<table class="stack"><thead><tr><th>Paso</th><th>Qué pasa afuera</th><th>Qué renglón se cumple</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>1</td><td>Motor parado</td><td>R5</td><td><b>M0 = 1</b>, todo apagado</td></tr>
+<tr><td>2</td><td>Pulsan Marcha (S2)</td><td>R1</td><td><b>M1 = 1</b>: R8, R9 y R10 encienden <b>KM1, KM2 y KM3</b>. El motor arranca al <b>50%</b>. R6 arranca T1; R13 enciende H1</td></tr>
+<tr><td>3</td><td>Pasan 5 s</td><td>R2</td><td><b>M2 = 1</b>: KM3 cae y entra <b>KM4</b>; el motor pasa al <b>65%</b>. R7 arranca T2</td></tr>
+<tr><td>4</td><td>Pasan otros 5 s</td><td>R3</td><td><b>M3 = 1</b>: caen KM1, KM2 y KM4; R12 enciende <b>KM5</b> y el motor queda a <b>tensión plena</b></td></tr>
+<tr><td>5</td><td>Pulsan Paro (S1)</td><td>R4</td><td>Se apagan las etapas, cae KM5, vuelve a M0</td></tr>
+<tr><td>6</td><td>Dispara el térmico</td><td>R4 y R14</td><td>Todo se apaga y se enciende <b>H2</b> (falla)</td></tr>
+</tbody></table>
+<p>Mejora que se puede mencionar: el método <b>Korndorfer</b> (transición cerrada) abre primero la estrella KM2 y cierra KM5 antes de soltar el autotransformador, para que el motor nunca se quede sin tensión durante el cambio.</p>
+</div>
+</section>
+
+<!-- ======================= EXAMEN II, III-2026 ======================= -->
+<section class="band exam"><div class="wrap"><h2>Examen II, III-2026</h2><p>Tres depósitos con flotadores (tabla de verdad, ecuación, Ladder y bloques) y la grúa del proceso de electrólisis (Grafcet).</p></div></section>
+
+<section class="band plate" id="tanques">
+<div class="wrap">
+<span class="no">Problema 1</span>
+<h2>Tres depósitos de agua: la bomba trabaja con dos o tres flotadores</h2>
+<p class="enun">Tres depósitos alimentan un complejo industrial con un motor bomba. Cada depósito tiene un flotador (FL1, FL2, FL3). La bomba se acciona cuando están accionados dos o tres flotadores. Solo entradas y salidas del proceso.</p>
+<div class="two">
+<div>
+<h3>a) Tabla de verdad (10 %)</h3>
+<p>Tres entradas dan 2³ = 8 combinaciones. Se marca 1 en la bomba donde hay <b>dos o tres</b> unos.</p>
+<table class="tt"><thead><tr><th>FL1</th><th>FL2</th><th>FL3</th><th>Bomba</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>b) Ecuación booleana (10 %)</h3>
+<ol class="steps">
+<li><b>Suma de productos</b>: un término por cada fila con 1 (una variable en 0 se escribe negada):<br><code>B = /FL1·FL2·FL3 + FL1·/FL2·FL3 + FL1·FL2·/FL3 + FL1·FL2·FL3</code></li>
+<li><b>Simplificar</b>: el término FL1·FL2·FL3 se puede usar varias veces (A + A = A). Se junta con cada uno de los otros tres, por ejemplo <code>FL1·FL2·/FL3 + FL1·FL2·FL3 = FL1·FL2·(/FL3 + FL3) = FL1·FL2</code>.</li>
+<li>Haciendo lo mismo con los otros dos queda la <b>ecuación final</b> (también sale con mapa de Karnaugh, tres grupos de dos):<br><code>B = FL1·FL2 + FL1·FL3 + FL2·FL3</code></li>
+<li>Se lee: “la bomba trabaja si hay al menos un par de flotadores accionados”. Es la función <b>mayoría</b>.</li>
+</ol>
+<p>En el PLC: FL1 = I1, FL2 = I2, FL3 = I3, bomba = Q1, así que <code>Q1 = I1·I2 + I1·I3 + I2·I3</code>.</p>
+</div>
+</div>
+<div class="cols">
+<div class="dg"><b><span class="tag">Ladder</span>c) Programa en Ladder (15 %)</b><div class="scroll" data-r="tq:lad"></div><p>Tres ramas en paralelo (los tres “+”), cada una con dos contactos en serie (los “·”).</p></div>
+<div class="dg"><b><span class="tag f">Compuertas</span>d) Programa en bloques, BDF (15 %)</b><div class="scroll" data-r="tq:fbd"></div><p>Tres compuertas AND, una por cada par de flotadores, que entran a una OR.</p></div>
+</div>
+<div class="dg"><b><span class="tag">Alambrado</span>Conexión al PLC</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="tq:wire"></div></div>
+<h3>Película del Ladder</h3>
+<table class="stack"><thead><tr><th>Situación</th><th>Rama que conduce</th><th>Bomba</th></tr></thead><tbody>
+<tr><td>Solo FL2 accionado</td><td>Ninguna: cada rama necesita dos contactos cerrados</td><td>Apagada</td></tr>
+<tr><td>Se acciona también FL3</td><td>Rama 3: I2 · I3</td><td>Enciende</td></tr>
+<tr><td>Se acciona FL1 (los tres)</td><td>Las tres ramas</td><td>Sigue encendida</td></tr>
+<tr><td>Bajan FL2 y FL3, queda solo FL1</td><td>Ninguna</td><td>Se apaga</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band plate" id="grua">
+<div class="wrap">
+<span class="no">Problema 2</span>
+<h2>Grúa del proceso de electrólisis: desengrase, aclarado y baño electrolítico</h2>
+<p class="enun">La grúa lleva la jaula a tres baños en orden. Con Marcha: sube hasta S2, avanza hasta S4, baja hasta S1, sube hasta S2, avanza hasta S5, baja y sube, avanza hasta S6, baja hasta S1 y se conecta la electrólisis 5 s. Después sube hasta S2, retrocede hasta S3 y baja hasta S1 (condiciones iniciales). Con Paro, la grúa regresa a las condiciones iniciales desde cualquier posición. Programar en Grafcet.</p>
+
+<h3>Paso 1. Entender el proceso</h3>
+<ul>
+<li>Dos motores reversibles: <b>M2 sube y baja</b> (contactores KM1 subir y KM2 bajar) y <b>M1 avanza y retrocede</b> (KM3 avanzar y KM4 retroceder). Cada par lleva enclavamiento.</li>
+<li>Finales de carrera: <b>S1</b> abajo y <b>S2</b> arriba (en la columna); <b>S3</b> inicio, <b>S4</b> desengrase, <b>S5</b> aclarado y <b>S6</b> electrolítico (en la viga).</li>
+<li>Cada movimiento es una etapa y termina cuando toca su final de carrera. Por eso el Grafcet es una sola columna de 14 etapas.</li>
+<li><b>Condiciones iniciales:</b> jaula abajo (S1) en la posición de inicio (S3). Solo se puede arrancar así.</li>
+<li><b>Paro:</b> apaga cualquier etapa de E1 a E10 y salta a <b>E11</b>. Desde ahí la grúa hace el regreso normal: sube, retrocede hasta S3 y baja hasta S1. Así vuelve a condiciones iniciales sin importar dónde estaba, y nunca arrastra la jaula por dentro de un baño, porque primero sube.</li>
+<li>El “tiempo fijado” de la electrólisis es el mismo de 5 s que pide el enunciado para el último depósito.</li>
+</ul>
+
+<div class="two">
+<div>
+<h3>Paso 2. Entradas y salidas</h3>
+<table class="stack"><thead><tr><th>Dirección</th><th>Elemento</th><th>Contacto</th><th>Función</th></tr></thead><tbody>
+<tr><td>I1</td><td>Marcha</td><td>NA</td><td>Inicia el ciclo</td></tr>
+<tr><td>I2</td><td>Paro</td><td>NC</td><td>Regreso a condiciones iniciales</td></tr>
+<tr><td>I3</td><td>S1</td><td>NA</td><td>Jaula abajo</td></tr>
+<tr><td>I4</td><td>S2</td><td>NA</td><td>Jaula arriba</td></tr>
+<tr><td>I5</td><td>S3</td><td>NA</td><td>Posición de inicio</td></tr>
+<tr><td>I6</td><td>S4</td><td>NA</td><td>Sobre el desengrase</td></tr>
+<tr><td>I7</td><td>S5</td><td>NA</td><td>Sobre el aclarado</td></tr>
+<tr><td>I8</td><td>S6</td><td>NA</td><td>Sobre el electrolítico</td></tr>
+<tr><td>Q1</td><td>KM1</td><td>Bobina</td><td>M2 subir</td></tr>
+<tr><td>Q2</td><td>KM2</td><td>Bobina</td><td>M2 bajar</td></tr>
+<tr><td>Q3</td><td>KM3</td><td>Bobina</td><td>M1 avanzar</td></tr>
+<tr><td>Q4</td><td>KM4</td><td>Bobina</td><td>M1 retroceder</td></tr>
+<tr><td>Q5</td><td>KM5</td><td>Bobina</td><td>Proceso de electrólisis</td></tr>
+<tr><td>T1</td><td>TON</td><td>5 s</td><td>Tiempo en el baño electrolítico</td></tr>
+</tbody></table>
+<h3>Resumen de etapas</h3>
+<table class="stack"><thead><tr><th>Etapa</th><th>Movimiento</th><th>Termina con</th></tr></thead><tbody>
+<tr><td>E1</td><td>Subir</td><td>S2</td></tr>
+<tr><td>E2</td><td>Avanzar</td><td>S4</td></tr>
+<tr><td>E3</td><td>Bajar al desengrase</td><td>S1</td></tr>
+<tr><td>E4</td><td>Subir</td><td>S2</td></tr>
+<tr><td>E5</td><td>Avanzar</td><td>S5</td></tr>
+<tr><td>E6</td><td>Bajar al aclarado</td><td>S1</td></tr>
+<tr><td>E7</td><td>Subir</td><td>S2</td></tr>
+<tr><td>E8</td><td>Avanzar</td><td>S6</td></tr>
+<tr><td>E9</td><td>Bajar al electrolítico</td><td>S1</td></tr>
+<tr><td>E10</td><td>Electrólisis 5 s</td><td>T1</td></tr>
+<tr><td>E11</td><td>Subir</td><td>S2</td></tr>
+<tr><td>E12</td><td>Retroceder</td><td>S3</td></tr>
+<tr><td>E13</td><td>Bajar</td><td>S1 → E0</td></tr>
+</tbody></table>
+</div>
+<div class="dg"><b><span class="tag g">Grafcet</span>Grúa de electrólisis (lo que pide el examen)</b><div class="scroll" data-r="gr:graf"></div><p><b>Paro (forzado):</b> si se pulsa durante E1 a E10, esas etapas se apagan y se activa E11; la grúa termina el regreso por E11, E12 y E13. Si ya está en E12 o E13, simplemente sigue.</p></div>
+</div>
+
+<h3>Paso 3. Alambrado del PLC</h3>
+<div class="dg"><b><span class="tag">Alambrado</span>PLC 120 VAC, salidas a relé</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="gr:wire"></div></div>
+
+<h3>Paso 4. Ecuaciones</h3>
+<ol class="eqs" data-r="gr:eq"></ol>
+
+<h3>Paso 5. Ladder</h3>
+<div class="dg"><b><span class="tag">Ladder</span>Programa de la grúa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="gr:lad"></div><p>Renglones 1 a 14: una transición cada uno. Renglón 15: M20 vale 1 mientras haya cualquier etapa activa; así M0 (renglón 16) se enciende sola en reposo. Renglones 19 a 22: cada movimiento es el OR de las etapas donde aparece.</p></div>
+
+<h3>Paso 6. La película del Ladder</h3>
+<table class="stack"><thead><tr><th>Paso</th><th>Qué pasa afuera</th><th>Renglón</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>1</td><td>Jaula abajo en el inicio (S1 y S3 accionados)</td><td>16</td><td>M0 = 1, todo quieto</td></tr>
+<tr><td>2</td><td>Pulsan Marcha</td><td>1</td><td>E1: <b>KM1 sube</b> la jaula</td></tr>
+<tr><td>3</td><td>Toca S2</td><td>2</td><td>E2: <b>KM3 avanza</b></td></tr>
+<tr><td>4</td><td>Toca S4</td><td>3</td><td>E3: <b>KM2 baja</b> la jaula al desengrase</td></tr>
+<tr><td>5</td><td>Toca S1, luego S2</td><td>4 y 5</td><td>E4 sube; E5 avanza</td></tr>
+<tr><td>6</td><td>Toca S5, luego S1, luego S2</td><td>6, 7 y 8</td><td>Baja al aclarado, sube y avanza</td></tr>
+<tr><td>7</td><td>Toca S6</td><td>9</td><td>E9: baja al electrolítico</td></tr>
+<tr><td>8</td><td>Toca S1</td><td>10</td><td>E10: <b>KM5 electrólisis</b> y T1 cuenta 5 s</td></tr>
+<tr><td>9</td><td>Pasan 5 s</td><td>11</td><td>Se apaga la electrólisis; E11 sube</td></tr>
+<tr><td>10</td><td>Toca S2</td><td>12</td><td>E12: <b>KM4 retrocede</b> (pasa por S6, S5 y S4 sin efecto: solo espera S3)</td></tr>
+<tr><td>11</td><td>Toca S3, luego S1</td><td>13 y 14</td><td>E13 baja; al tocar S1 se apaga y vuelve M0: <b>condiciones iniciales</b></td></tr>
+<tr><td>12</td><td>Pulsan Paro en cualquier punto del ciclo</td><td>17</td><td>Se apagan E1 a E10 y se activa E11: sube, retrocede y baja al inicio</td></tr>
+</tbody></table>
+
+<h3>Paso 7. Compuertas (FBD)</h3>
+<div class="dg"><b><span class="tag f">Compuertas</span>Mismo programa</b><div class="hint">Desliza el dibujo hacia la derecha →</div><div class="scroll" data-r="gr:fbd"></div></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><p>Guía de estudio hecha a partir de los enunciados de los exámenes de IE-812. Los tiempos (5 s, 8 s, 3 s, 10 s) salen del enunciado cuando lo dice; donde no, son valores de ejemplo que pueden cambiar. Las direcciones son genéricas: ajústenlas al PLC que use su laboratorio.</p></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tw=(s,f=13)=>String(s).length*f*0.58;
+const ln=(a,b,c,d,k='w')=>`<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const tx=(x,y,s,k='',a='start')=>`<text class="${k}" x="${x}" y="${y}" text-anchor="${a}">${esc(s)}</text>`;
+const pl=p=>`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
+const mk=(W,H,b)=>`<svg viewBox="0 0 ${Math.ceil(W)} ${Math.ceil(H)}" width="${Math.ceil(W)}" height="${Math.ceil(H)}" role="img">${b}</svg>`;
+
+/* expresiones: 'I1' variable, N() NOT, P() flanco, A() AND, O() OR */
+const A=(...x)=>({a:x}),O=(...x)=>({o:x}),N=v=>({n:v}),P=v=>({p:v});
+const Q=v=>({k:'=',v}),S=v=>({k:'S',v}),R=v=>({k:'R',v}),TON=(v,pt)=>({k:'TON',v,pt});
+const kind=e=>typeof e==='string'?'v':e.n!==undefined?'n':e.p!==undefined?'p':e.a?'a':'o';
+const kids=e=>{const k=kind(e);return k==='v'?[]:k==='n'?[e.n]:k==='p'?[e.p]:(e.a||e.o)};
+
+/* ---------- Ladder ---------- */
+const RH=62,CW=88;
+function toLad(x){const k=kind(x);
+ if(k==='v')return{ct:'NO',v:x};if(k==='n')return{ct:'NC',v:x.n};if(k==='p')return{ct:'P',v:x.p};
+ if(k==='a')return{ser:x.a.map(toLad)};
+ return{par:x.o.map(c=>{const l=toLad(c);return l.ser?l:{ser:[l]}})}}
+function lsz(e){if(e.ct)return{w:CW,h:1};
+ if(e.ser){let w=0,h=1;for(const c of e.ser){const s=lsz(c);w+=s.w;h=Math.max(h,s.h)}return{w,h}}
+ let w=0,h=0;for(const c of e.par){const s=lsz(c);w=Math.max(w,s.w);h+=s.h}return{w:w+16,h}}
+function contact(e,x,y,o,sym){
+ o.push(ln(x,y,x+35,y),ln(x+35,y-11,x+35,y+11),ln(x+53,y-11,x+53,y+11),ln(x+53,y,x+CW,y));
+ if(e.ct==='NC')o.push(ln(x+31,y+12,x+57,y-12));
+ if(e.ct==='P')o.push(tx(x+44,y+4,'P','b','middle'));
+ o.push(tx(x+44,y-17,e.v,'b','middle'));if(sym[e.v])o.push(tx(x+44,y+26,sym[e.v],'d','middle'))}
+function ldraw(e,x,y0,r,wA,o,sym){const y=y0+r*RH+30;
+ if(e.ct){contact(e,x,y,o,sym);if(wA>CW)o.push(ln(x+CW,y,x+wA,y));return}
+ if(e.ser){let cx=x;for(const c of e.ser){const s=lsz(c);ldraw(c,cx,y0,r,s.w,o,sym);cx+=s.w}if(cx<x+wA)o.push(ln(cx,y,x+wA,y));return}
+ const inner=wA-16;let rr=r,last=y;
+ for(const c of e.par){const s=lsz(c),yy=y0+rr*RH+30;ldraw(c,x+8,y0,rr,inner,o,sym);o.push(ln(x+6,yy,x+8,yy),ln(x+8+inner,yy,x+wA-6,yy));last=yy;rr+=s.h}
+ o.push(ln(x,y,x+6,y),ln(x+wA-6,y,x+wA,y),ln(x+6,y,x+6,last),ln(x+wA-6,y,x+wA-6,last))}
+function coil(c,x,y,o,sym){const m=x+56;
+ if(c.k==='TON'||c.k==='CTU'){o.push(ln(x,y,x+20,y),`<rect class="bx" x="${x+20}" y="${y-17}" width="72" height="34"/>`,tx(m,y-2,c.k,'b','middle'),tx(m,y+12,(c.k==='TON'?'PT ':'PV ')+c.pt,'d','middle'),ln(x+92,y,x+112,y),tx(m,y-22,c.v,'b','middle'));if(sym[c.v])o.push(tx(m,y+30,sym[c.v],'d','middle'));return}
+ o.push(ln(x,y,x+44,y),`<path class="w" d="M${x+47},${y-12} q-8,12 0,24 M${x+65},${y-12} q8,12 0,24"/>`,ln(x+68,y,x+112,y));
+ if(c.k!=='=')o.push(tx(m,y+5,c.k,'b','middle'));
+ o.push(tx(m,y-18,c.v,'b','middle'));if(sym[c.v])o.push(tx(m,y+28,sym[c.v],'d','middle'))}
+function lad(rungs,sym={},opt={}){
+ const Lx=30;let mw=0;
+ const rs=rungs.map(r=>{const el=toLad(r.e),s=lsz(el);mw=Math.max(mw,s.w);return{...r,el,s}});
+ const cX=Lx+mw+28,Rx=cX+124;let y=opt.rails?24:6,W=Rx+14;const o=[];
+ rs.forEach((r,i)=>{
+  const c=(opt.num===false?'':(i+1)+'. ')+(r.c||'');
+  if(c)o.push(tx(Lx+8,y+14,c,'cm'));W=Math.max(W,Lx+16+tw(c,12));
+  const y0=y+16,wy=y0+30,n=r.out.length;
+  ldraw(r.el,Lx,y0,0,r.s.w,o,sym);
+  o.push(ln(Lx+r.s.w,wy,cX-14,wy));
+  if(n>1)o.push(ln(cX-14,wy,cX-14,y0+(n-1)*RH+30));
+  r.out.forEach((c,k)=>{const yy=y0+k*RH+30;o.push(ln(cX-14,yy,cX,yy));coil(c,cX,yy,o,sym);o.push(ln(cX+112,yy,Rx,yy))});
+  y=y0+Math.max(r.s.h,n)*RH+2});
+ const t=opt.rails?18:0;
+ o.push(ln(Lx,t,Lx,y,'w k'),ln(Rx,t,Rx,y,'w k'));
+ if(opt.rails)o.push(tx(Lx,13,opt.rails[0],'b','middle'),tx(Rx,13,opt.rails[1],'b','middle'));
+ return mk(W,y+6,o.join(''))}
+
+/* ---------- Compuertas (FBD) ---------- */
+const GW={a:50,o:50,n:40,p:34},GAP=34,LH=30;
+const bh=e=>{const k=kind(e);return k==='n'||k==='p'?26:Math.max(34,kids(e).length*16+6)};
+function fh(e){if(kind(e)==='v')return LH;let h=0;for(const c of kids(e))h+=fh(c);return Math.max(h,bh(e)+10)}
+function fplace(e,xr,yt,o,sym,bb){const k=kind(e);
+ if(k==='v'){const y=yt+LH/2,d=sym[e]?' '+sym[e]:'';
+  o.push(`<text x="${xr-4}" y="${y+4}" text-anchor="end"><tspan class="b">${esc(e)}</tspan><tspan class="d">${esc(d)}</tspan></text>`);
+  bb.x=Math.min(bb.x,xr-8-tw(e)-tw(d,11));return y}
+ const w=GW[k],ks=kids(e),H=fh(e);let kh=0;ks.forEach(c=>kh+=fh(c));
+ let cy=yt+(H-kh)/2;const ys=[],cxr=xr-w-GAP;
+ for(const c of ks){ys.push(fplace(c,cxr,cy,o,sym,bb));cy+=fh(c)}
+ const yc=(ys[0]+ys[ys.length-1])/2,h=bh(e),top=yc-h/2,x=xr-w;
+ ys.forEach((y,i)=>{const py=ks.length===1?yc:top+(i+.5)*h/ks.length,ex=x-GAP/2;let px=x;
+  if(k==='o'){const t=(py-top)/h;px=x+.6*w*t*(1-t)}
+  o.push(pl([[cxr,y],[ex,y],[ex,py],[px,py]]))});
+ if(k==='a')o.push(`<path class="bx" d="M${x},${top} H${x+w/2} A${w/2},${h/2} 0 0 1 ${x+w/2},${top+h} H${x} Z"/>`);
+ if(k==='o')o.push(`<path class="bx" d="M${x},${top} Q${x+w*.6},${top} ${xr},${yc} Q${x+w*.6},${top+h} ${x},${top+h} Q${x+w*.3},${yc} ${x},${top} Z"/>`);
+ if(k==='n')o.push(`<path class="bx" d="M${x},${top} L${xr-9},${yc} L${x},${top+h} Z"/><circle class="bx" cx="${xr-5}" cy="${yc}" r="4"/>`);
+ if(k==='p')o.push(`<rect class="bx" x="${x}" y="${top}" width="${w}" height="${h}"/>`,tx(x+w/2,yc+5,'↑','b','middle'));
+ return yc}
+function outbox(c,x,y,o,sym){const d=sym[c.v]?' '+sym[c.v]:'';let w=30;
+ if(c.k==='TON'||c.k==='CTU'){w=62;o.push(`<rect class="bx" x="${x}" y="${y-18}" width="62" height="36"/>`,tx(x+31,y-2,c.k,'b','middle'),tx(x+31,y+12,(c.k==='TON'?'PT ':'PV ')+c.pt,'d','middle'))}
+ else o.push(`<rect class="bx" x="${x}" y="${y-12}" width="30" height="24"/>`,tx(x+15,y+5,c.k,'b','middle'));
+ o.push(`<text x="${x+w+8}" y="${y+5}"><tspan class="b">${esc(c.v)}</tspan><tspan class="d">${esc(d)}</tspan></text>`);
+ return x+w+8+tw(c.v)+tw(d,11)}
+function fbd(rungs,sym={},opt={}){
+ let minX=0;rungs.forEach(r=>{const bb={x:0};fplace(r.e,0,0,[],sym,bb);minX=Math.min(minX,bb.x)});
+ const sh=-minX+14;let y=4,W=0;const o=[];
+ rungs.forEach((r,i)=>{
+  const c=(opt.num===false?'':'Red '+(i+1)+'. ')+(r.c||'');
+  if(c)o.push(tx(14,y+14,c,'cm'));W=Math.max(W,22+tw(c,12));
+  const n=r.out.length,H=Math.max(fh(r.e),n*40),top=y+22,g=[],bb={x:0};
+  const yo=fplace(r.e,0,top+(H-fh(r.e))/2,g,sym,bb);
+  const oy=k=>yo+(k-(n-1)/2)*40;
+  g.push(ln(0,yo,18,yo));if(n>1)g.push(ln(18,oy(0),18,oy(n-1)));
+  r.out.forEach((c,k)=>{const yy=oy(k);g.push(ln(18,yy,32,yy));W=Math.max(W,sh+outbox(c,32,yy,g,sym)+10)});
+  o.push(`<g transform="translate(${sh},0)">${g.join('')}</g>`);
+  y=top+H+12});
+ return mk(W,y,o.join(''))}
+
+/* ---------- Ecuaciones ---------- */
+function eq(e){const k=kind(e);
+ if(k==='v')return e;if(k==='n')return'/'+e.n;if(k==='p')return'↑'+e.p;
+ if(k==='a')return kids(e).map(c=>kind(c)==='o'?'('+eq(c)+')':eq(c)).join(' · ');
+ return kids(e).map(eq).join(' + ')}
+function eqs(rungs){return rungs.map(r=>{const x=esc(eq(r.e));return r.out.map(c=>
+ c.k==='='?`<li><code>${esc(c.v)} = ${x}</code></li>`:
+ c.k==='CTU'?`<li><code>${esc(c.v)}</code> (contador CTU, PV ${esc(c.pt)}) suma 1 en cada flanco de <code>${x}</code>; su contacto se cierra al llegar a ${esc(c.pt)}</li>`:
+ c.k==='TON'?`<li><code>${esc(c.v)}</code> (TON ${esc(c.pt)}) cuenta mientras <code>${x}</code></li>`:
+ `<li>${c.k==='S'?'SET':'RESET'} <code>${esc(c.v)}</code> cuando <code>${x}</code></li>`).join('')}).join('')}
+
+/* ---------- Grafcet ---------- */
+function graf(G){const o=[],St={};G.s.forEach(s=>St[s.id]=s);
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const bd=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+ G.s.forEach(s=>{const{x,y}=s;
+  o.push(`<rect class="bx" x="${x-22}" y="${y-22}" width="44" height="44"/>`);
+  if(s.i)o.push(`<rect class="bx" x="${x-18}" y="${y-18}" width="36" height="36"/>`);
+  o.push(tx(x,y+5,s.id,'b','middle'));bd(x-22,y-22);bd(x+22,y+22);
+  let ax=x+22;
+  if(s.a){ax+=18;o.push(ln(x+22,y,ax,y));s.a.forEach(a=>{const w=tw(a)+16;o.push(`<rect class="bx" x="${ax}" y="${y-15}" width="${w}" height="30"/>`,tx(ax+w/2,y+5,a,'','middle'));ax+=w})}
+  else if(s.note){o.push(tx(x+32,y+5,s.note,'it'));ax=x+32+tw(s.note,12)}
+  bd(ax,y)});
+ const by={};(G.t||[]).forEach(t=>(by[t.f]=by[t.f]||[]).push(t));
+ for(const f in by){const s=St[f],ts=by[f],ys=s.y+36;
+  o.push(ln(s.x,s.y+22,s.x,ys));
+  const xs=ts.map(t=>t.bx??s.x).concat(s.x),a=Math.min(...xs),b=Math.max(...xs);
+  if(b>a)o.push(ln(a,ys,b,ys));
+  ts.forEach(t=>{const bx=t.bx??s.x,yb=s.y+56,tg=St[t.t];
+   o.push(ln(bx,ys,bx,yb),ln(bx-13,yb,bx+13,yb,'w k'),tx(bx+20,yb+5,t.c));bd(bx+20+tw(t.c),yb);
+   const yj=yb+22;
+   if(t.ref){o.push(ln(bx,yb,bx,yb+22),`<path class="ah" d="M${bx-5},${yb+20} L${bx},${yb+30} L${bx+5},${yb+20}Z"/>`,tx(bx,yb+47,'E'+t.t,'b r','middle'));bd(bx,yb+52)}
+   else if(tg.y>s.y){if(bx===tg.x)o.push(ln(bx,yb,bx,tg.y-22));else o.push(pl([[bx,yb],[bx,tg.y-36],[tg.x,tg.y-36],[tg.x,tg.y-22]]))}
+   else{const lx=t.lane,ty=tg.y-36,my=(yj+ty)/2;
+    o.push(pl([[bx,yb],[bx,yj],[lx,yj],[lx,ty],[tg.x,ty],[tg.x,tg.y-22]]),`<path class="ah" d="M${lx-5},${my+5} L${lx},${my-5} L${lx+5},${my+5}Z"/>`);
+    bd(lx-4,ty);bd(lx,yj)}})}
+ const W=x1-x0+30,H=y1-y0+30;
+ return mk(W,H,`<g transform="translate(${-x0+14},${-y0+14})">${o.join('')}</g>`)}
+
+/* ---------- Alambrado ---------- */
+function sw(x,y1,y2,t,o){o.push(ln(x,y1,x,y1+18),ln(x,y2-18,x,y2));
+ if(t==='NC')o.push(ln(x,y1+18,x+15,y1+18),ln(x,y2-18,x+13,y1+14));else o.push(ln(x,y2-18,x-14,y1+22))}
+function wire(C){const SP=108,x0=150,n=Math.max(C.i.length,C.q.length);
+ const xR=x0+(n-1)*SP+64,W=xR+70,yT=34,yB=470,pT=196,pB=272,o=[];
+ o.push(ln(16,yT,W-10,yT,'w k'),tx(16,yT-12,'L  fase 120 VAC (con fusible de mando)','b'),ln(16,yB,W-10,yB,'w k'),tx(16,yB+22,'N  neutro','b'));
+ o.push(`<rect class="plc" x="80" y="${pT}" width="${xR-80}" height="${pB-pT}"/>`,tx((80+xR)/2,(pT+pB)/2+5,C.plc||'PLC  (entradas 120 VAC, salidas a relé)','b','middle'));
+ o.push(ln(48,yT,48,pB-16),ln(48,pT+20,80,pT+20),ln(48,pB-16,80,pB-16),`<circle class="dot" cx="48" cy="${yT}" r="3.5"/><circle class="dot" cx="48" cy="${pT+20}" r="3.5"/>`,tx(86,pT+24,'L1','b'),tx(86,pB-12,'COM Q','b'));
+ o.push(ln(xR,pT+38,xR+34,pT+38),ln(xR+34,pT+38,xR+34,yB),`<circle class="dot" cx="${xR+34}" cy="${yB}" r="3.5"/>`,tx(xR-6,pT+42,'N','b','end'));
+ C.i.forEach(([a,nm,d,t],k)=>{const x=x0+k*SP;
+  o.push(`<circle class="dot" cx="${x}" cy="${yT}" r="3.5"/>`,ln(x,yT,x,70));sw(x,70,140,t,o);o.push(ln(x,140,x,pT),tx(x,pT+18,a,'b','middle'),tx(x+16,98,nm,'b'),tx(x+16,114,d,'d'),tx(x+16,128,t==='NC'?'NC':'NA','d'))});
+ C.q.forEach(([a,nm,d,t,il,ilt],k)=>{const x=x0+k*SP;
+  o.push(tx(x,pB-8,a,'b','middle'),ln(x,pB,x,300));
+  if(il){sw(x,300,360,ilt||'NC',o);o.push(tx(x+18,334,il,'d'))}else o.push(ln(x,300,x,360));
+  o.push(ln(x,360,x,372));
+  if(t==='lamp')o.push(`<circle class="bx" cx="${x}" cy="${384}" r="12"/>`,ln(x-8,376,x+8,392),ln(x-8,392,x+8,376),ln(x,396,x,yB));
+  else o.push(`<rect class="bx" x="${x-15}" y="372" width="30" height="24"/>`,ln(x,396,x,yB));
+  o.push(`<circle class="dot" cx="${x}" cy="${yB}" r="3.5"/>`,tx(x+20,388,nm,'b'),tx(x+20,404,d,'d'))});
+ return mk(W,yB+34,o.join(''))}
+
+/* ================= DATOS DE CADA EJERCICIO ================= */
+const nor=(...m)=>A(...m.map(N));
+const EX={};
+EX.mp={sym:{I1:'Marcha',I2:'Paro',I3:'Térmico',Q1:'KM1'},
+ rungs:[{c:'Marcha con auto-retención',e:A(O('I1','Q1'),'I2','I3'),out:[Q('Q1')]}],
+ graf:{s:[{id:'0',x:70,y:60,i:1,note:'Motor parado'},{id:'1',x:70,y:170,a:['KM1 (Q1)']}],
+  t:[{f:'0',t:'1',c:'I1 · I2 · I3'},{f:'1',t:'0',c:'/I2 + /I3',lane:24}]}};
+EX.leg={sym:{},num:false,rungs:[
+ {c:'Contacto abierto (NA) y AND: Q1 = I1 · I2',e:A('I1','I2'),out:[Q('Q1')]},
+ {c:'Paralelo es OR: Q1 = I1 + I2',e:O('I1','I2'),out:[Q('Q1')]},
+ {c:'Contacto cerrado (NC) es NOT: Q1 = /I1',e:N('I1'),out:[Q('Q1')]},
+ {c:'Flanco ascendente: un solo ciclo',e:P('I1'),out:[Q('M1')]},
+ {c:'SET y RESET: memoria (biestable)',e:'I1',out:[S('M1')]},
+ {c:'',e:'I2',out:[R('M1')]},
+ {c:'Temporizador a la conexión',e:'I1',out:[TON('T1','5 s')]}]};
+
+EX.puerta={sym:{I1:'s1 ext.',I2:'s2 int.',I3:'IL1 abierta',I4:'IL2 cerrada',I5:'F1 térmico',Q1:'KM1 abrir',Q2:'KM2 cerrar',Q3:'H1 falla',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',T1:'Espera 5 s'},
+ rungs:[
+ {c:'E0 o E3 → E1: hay alguien (abrir o reabrir)',e:A(O('M0','M3'),O('I1','I2')),out:[S('M1'),R('M3')]},
+ {c:'E1 → E2: la puerta llegó a IL1 (abierta)',e:A('M1','I3'),out:[S('M2'),R('M1')]},
+ {c:'E2 → E3: pasaron 5 s sin nadie',e:A('M2','T1'),out:[S('M3'),R('M2')]},
+ {c:'E3 → E0: la puerta llegó a IL2 (cerrada)',e:A('M3','I4'),out:[R('M3')]},
+ {c:'Disparo del térmico: todo a reposo y luz de falla',e:N('I5'),out:[R('M1'),R('M2'),R('M3'),Q('Q3')]},
+ {c:'Etapa inicial: ninguna otra activa',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'T1 solo cuenta si no hay nadie',e:A('M2',N('I1'),N('I2')),out:[TON('T1','5 s')]},
+ {c:'Motor abre (enclavado con KM2)',e:A('M1','I5',N('Q2')),out:[Q('Q1')]},
+ {c:'Motor cierra (enclavado con KM1)',e:A('M3','I5',N('Q1')),out:[Q('Q2')]}],
+ graf:{s:[{id:'0',x:80,y:70,i:1,note:'Puerta cerrada, esperando'},{id:'1',x:80,y:180,a:['KM1 abrir (Q1)']},{id:'2',x:80,y:290,a:['T1 = 5 s, cuenta si /s1 · /s2']},{id:'3',x:80,y:400,a:['KM2 cerrar (Q2)']}],
+  t:[{f:'0',t:'1',c:'s1 + s2'},{f:'1',t:'2',c:'IL1'},{f:'2',t:'3',c:'T1 (5 s cumplidos)'},{f:'3',t:'0',c:'IL2',lane:30},{f:'3',t:'1',c:'s1 + s2 (reapertura)',bx:260,ref:1}]},
+ wire:{i:[['I1','s1','Sensor ext.','NO'],['I2','s2','Sensor int.','NO'],['I3','IL1','Abierta','NO'],['I4','IL2','Cerrada','NO'],['I5','F1','Térmico','NC']],
+  q:[['Q1','KM1','Abrir','coil','KM2'],['Q2','KM2','Cerrar','coil','KM1'],['Q3','H1','Falla','lamp']]}};
+
+EX.esc={sym:{I1:'S1 Marcha',I2:'S2 Paro',I3:'S0 Emerg.',I4:'P1 arriba',I5:'P2 abajo',I6:'F1 térmico',Q1:'KM1 subir',Q2:'KM2 bajar',Q3:'H1 servicio',Q4:'H2 ocupada',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',M10:'Paro pedido'},
+ rungs:[
+ {c:'E0 → E1: marcha, con paro, emergencia y térmico bien',e:A('M0','I1','I2','I3','I6'),out:[S('M1')]},
+ {c:'E1 → E2: alguien pisa P2 (abajo): subir',e:A('M1',P('I5')),out:[S('M2'),R('M1')]},
+ {c:'E1 → E3: alguien pisa P1 (arriba): bajar',e:A('M1',P('I4')),out:[S('M3'),R('M1')]},
+ {c:'E2 → E1: la persona llegó arriba (P1)',e:A('M2','I4'),out:[S('M1'),R('M2')]},
+ {c:'E3 → E1: la persona llegó abajo (P2)',e:A('M3','I5'),out:[S('M1'),R('M3')]},
+ {c:'E1 → E0: había paro pedido',e:A('M1','M10'),out:[R('M1')]},
+ {c:'Memoria de paro: se arma con S2',e:N('I2'),out:[S('M10')]},
+ {c:'Memoria de paro: se borra en E0',e:'M0',out:[R('M10')]},
+ {c:'Emergencia o térmico: parada inmediata',e:O(N('I3'),N('I6')),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'Subir (enclavado)',e:A('M2',N('Q2')),out:[Q('Q1')]},
+ {c:'Bajar (enclavado)',e:A('M3',N('Q1')),out:[Q('Q2')]},
+ {c:'Luz verde: en servicio',e:'M1',out:[Q('Q3')]},
+ {c:'Luz roja: ocupada, evita doble circulación',e:O('M2','M3'),out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:220,y:70,i:1,note:'Parada'},{id:'1',x:220,y:180,a:['H1 en servicio']},{id:'2',x:100,y:300,a:['KM1 subir','H2']},{id:'3',x:380,y:300,a:['KM2 bajar','H2']}],
+  t:[{f:'0',t:'1',c:'S1 · S2 · S0 · F1'},{f:'1',t:'2',c:'↑P2',bx:100},{f:'1',t:'3',c:'↑P1',bx:380},{f:'1',t:'0',c:'M10',bx:560,lane:620},{f:'2',t:'1',c:'P1',ref:1},{f:'3',t:'1',c:'P2',ref:1}]},
+ wire:{i:[['I1','S1','Marcha','NO'],['I2','S2','Paro','NC'],['I3','S0','Emergencia','NC'],['I4','P1','Arriba','NO'],['I5','P2','Abajo','NO'],['I6','F1','Térmico','NC']],
+  q:[['Q1','KM1','Subir','coil','KM2'],['Q2','KM2','Bajar','coil','KM1'],['Q3','H1','En servicio','lamp'],['Q4','H2','Ocupada','lamp']]}};
+
+EX.mot={sym:{I1:'S1 Marcha',I2:'S2 Paro M1',I3:'S3 Paro M2',I4:'F1 térm. M1',I5:'F2 térm. M2',Q1:'KM1 motor 1',Q2:'KM2 motor 2',Q3:'H1 piloto M1',Q4:'H2 piloto M2',M10:'Pulso marcha'},
+ rungs:[
+ {c:'Un pulso de un ciclo por cada pulsación de S1',e:P('I1'),out:[Q('M10')]},
+ {c:'Motor 2: arranca con el pulso si el motor 1 ya gira',e:A(O(A('M10','Q1'),'Q2'),'I3','I5'),out:[Q('Q2')]},
+ {c:'Motor 1: arranca con el pulso',e:A(O('M10','Q1'),'I2','I4'),out:[Q('Q1')]},
+ {c:'Piloto motor 1',e:'Q1',out:[Q('Q3')]},
+ {c:'Piloto motor 2',e:'Q2',out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:100,y:70,i:1,note:'Ambos parados'},{id:'1',x:100,y:180,a:['KM1','H1']},{id:'2',x:100,y:290,a:['KM1','KM2','H1','H2']},{id:'3',x:100,y:400,a:['KM2','H2']}],
+  t:[{f:'0',t:'1',c:'↑S1'},{f:'1',t:'2',c:'↑S1'},{f:'1',t:'0',c:'/S2 + /F1',bx:330,ref:1},{f:'2',t:'3',c:'/S2 + /F1'},{f:'2',t:'1',c:'/S3 + /F2',bx:330,ref:1},{f:'3',t:'2',c:'↑S1',ref:1},{f:'3',t:'0',c:'/S3 + /F2',bx:330,ref:1}]},
+ wire:{i:[['I1','S1','Marcha','NO'],['I2','S2','Paro M1','NC'],['I3','S3','Paro M2','NC'],['I4','F1','Térm. M1','NC'],['I5','F2','Térm. M2','NC']],
+  q:[['Q1','KM1','Motor 1','coil','F1 95-96'],['Q2','KM2','Motor 2','coil','F2 95-96'],['Q3','H1','Piloto M1','lamp'],['Q4','H2','Piloto M2','lamp']]}};
+
+EX.ven={sym:{I1:'S1 Marcha',I2:'S2 Paro',I3:'Vext aire',I4:'Viny aire',Q1:'KM1 extracción',Q2:'KM2 inyección',Q3:'H1 avería',Q4:'H2 normal',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',T1:'Vigilancia'},
+ rungs:[
+ {c:'E0 → E1: marcha',e:A('M0','I1','I2'),out:[S('M1')]},
+ {c:'E1 → E2: los dos sensores detectan aire',e:A('M1','I3','I4'),out:[S('M2'),R('M1')]},
+ {c:'E2 → E1: se pierde el aire en alguno',e:A('M2',O(N('I3'),N('I4'))),out:[S('M1'),R('M2')]},
+ {c:'E1 → E3: 8 s sin aire = avería',e:A('M1','T1'),out:[S('M3'),R('M1')]},
+ {c:'Paro y rearme: todo a E0',e:N('I2'),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'Temporizador de vigilancia',e:'M1',out:[TON('T1','8 s')]},
+ {c:'Ventilador de extracción',e:O('M1','M2'),out:[Q('Q1')]},
+ {c:'Inyección: solo si Vext detecta aire',e:A(O('M1','M2'),'I3'),out:[Q('Q2')]},
+ {c:'Lámpara de avería',e:'M3',out:[Q('Q3')]},
+ {c:'Lámpara de funcionamiento normal',e:'M2',out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:100,y:70,i:1,note:'Reposo'},{id:'1',x:100,y:180,a:['KM1','KM2 si Vext','T1 = 8 s']},{id:'2',x:100,y:300,a:['KM1','KM2','H2 normal']},{id:'3',x:440,y:300,a:['H1 avería']}],
+  t:[{f:'0',t:'1',c:'S1 · S2'},{f:'1',t:'2',c:'Vext · Viny'},{f:'1',t:'3',c:'T1 (8 s)',bx:440},{f:'1',t:'0',c:'/S2',bx:620,ref:1},{f:'2',t:'1',c:'/Vext + /Viny',ref:1},{f:'2',t:'0',c:'/S2',bx:300,ref:1},{f:'3',t:'0',c:'/S2 (rearme)',ref:1}]},
+ wire:{i:[['I1','S1','Marcha','NO'],['I2','S2','Paro','NC'],['I3','Vext','Aire extr.','NO'],['I4','Viny','Aire iny.','NO']],
+  q:[['Q1','KM1','Extracción','coil'],['Q2','KM2','Inyección','coil','Vext NA','NO'],['Q3','H1','Avería','lamp'],['Q4','H2','Normal','lamp']]}};
+
+EX.yd={sym:{I1:'S1 Paro',I2:'S2 Marcha',I3:'F1 térmico',Q1:'KM1 línea',Q2:'KMY estrella',Q3:'KMΔ triángulo',Q4:'H1 marcha',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',T1:'Tiempo Y',T2:'Pausa'},
+ rungs:[
+ {c:'E0 → E1: marcha, con paro y térmico bien',e:A('M0','I2','I1','I3'),out:[S('M1')]},
+ {c:'E1 → E2: terminó el tiempo en estrella',e:A('M1','T1'),out:[S('M2'),R('M1')]},
+ {c:'E2 → E3: terminó la pausa',e:A('M2','T2'),out:[S('M3'),R('M2')]},
+ {c:'Paro o térmico: todo a E0',e:O(N('I1'),N('I3')),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'Tiempo en estrella',e:'M1',out:[TON('T1','8 s')]},
+ {c:'Pausa de conmutación',e:'M2',out:[TON('T2','100 ms')]},
+ {c:'KM1 línea: en E1, E2 y E3',e:O('M1','M2','M3'),out:[Q('Q1')]},
+ {c:'KMY estrella (enclavado con KMΔ)',e:A('M1',N('Q3')),out:[Q('Q2')]},
+ {c:'KMΔ triángulo (enclavado con KMY)',e:A('M3',N('Q2')),out:[Q('Q3')]},
+ {c:'Piloto de marcha',e:'Q1',out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:100,y:70,i:1,note:'Motor parado'},{id:'1',x:100,y:180,a:['KM1','KMY','H1','T1 = 8 s']},{id:'2',x:100,y:290,a:['KM1','H1','T2 = 100 ms']},{id:'3',x:100,y:400,a:['KM1','KMΔ','H1']}],
+  t:[{f:'0',t:'1',c:'S2 · S1 · F1'},{f:'1',t:'2',c:'T1'},{f:'1',t:'0',c:'/S1 + /F1',bx:400,ref:1},{f:'2',t:'3',c:'T2'},{f:'2',t:'0',c:'/S1 + /F1',bx:400,ref:1},{f:'3',t:'0',c:'/S1 + /F1',lane:30}]},
+ wire:{i:[['I1','S1','Paro','NC'],['I2','S2','Marcha','NO'],['I3','F1','Térmico','NC']],
+  q:[['Q1','KM1','Línea','coil'],['Q2','KMY','Estrella','coil','KMΔ'],['Q3','KMΔ','Triángulo','coil','KMY'],['Q4','H1','Marcha','lamp']]}};
+EX.yd2={sym:EX.yd.sym,rungs:[
+ {c:'KM1 con auto-retención; T1 arranca junto con KM1',e:A(O('I2','Q1'),'I1','I3'),out:[Q('Q1'),TON('T1','8 s')]},
+ {c:'Estrella mientras T1 no termina',e:A('Q1',N('T1'),N('Q3')),out:[Q('Q2')]},
+ {c:'Triángulo cuando T1 termina',e:A('Q1','T1',N('Q2')),out:[Q('Q3')]},
+ {c:'Piloto de marcha',e:'Q1',out:[Q('Q4')]}]};
+
+EX.an={sym:{a:'relé a',b:'relé b',c:'entrada',x:'relé x'},rungs:[
+ {c:'Bobina x (dos ramas en paralelo)',e:O(A(N('a'),'b','c'),A('a',O(N('x'),N('c')))),out:[Q('x')]},
+ {c:'Bobina a',e:A('a','b','x'),out:[Q('a')]},
+ {c:'Bobina b',e:O(N('a'),'c'),out:[Q('b')]}],
+ graf:{s:[{id:'0',x:60,y:60,i:1,a:['b siempre','x si c']}]},
+ wire:{i:[['I1','S1','c','NO']],q:[['Q1','KX','x','coil'],['Q2','KA','a','coil'],['Q3','KB','b','coil']]}};
+EX.an2={sym:{S1:'pulsador c',KA:'relé a',KB:'relé b',KX:'relé x'},rails:['L','N'],rungs:[
+ {c:'KX',e:O(A(N('KA'),'KB','S1'),A('KA',O(N('KX'),N('S1')))),out:[Q('KX')]},
+ {c:'KA',e:A('KA','KB','KX'),out:[Q('KA')]},
+ {c:'KB',e:O(N('KA'),'S1'),out:[Q('KB')]}]};
+EX.anp={sym:{I1:'c',Q1:'x',Q2:'a',Q3:'b'},rungs:[
+ {c:'x',e:O(A(N('Q2'),'Q3','I1'),A('Q2',O(N('Q1'),N('I1')))),out:[Q('Q1')]},
+ {c:'a',e:A('Q2','Q3','Q1'),out:[Q('Q2')]},
+ {c:'b',e:O(N('Q2'),'I1'),out:[Q('Q3')]}]};
+
+EX.ct={sym:{I1:'F1 95-96',I2:'S1 Stop',I3:'S2 Start',Q1:'KM1 línea',Q2:'KM2 triángulo',Q3:'KM3 estrella',Q4:'L1 falla',T1:'Temporiz.'},
+ rungs:[
+ {c:'KM1 y T1: térmico y STOP cerrados, START o auto-retención',e:A('I1','I2',O('I3','Q1')),out:[Q('Q1'),TON('T1','8 s')]},
+ {c:'KM3 estrella: contacto 55-56 de T1 (NC temporizado)',e:A('Q1',N('T1'),N('Q2')),out:[Q('Q3')]},
+ {c:'KM2 triángulo: contacto 67-68 de T1 (NA temporizado)',e:A('Q1','T1',N('Q3')),out:[Q('Q2')]},
+ {c:'L1: contacto 97-98 del térmico',e:N('I1'),out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:90,y:70,i:1,note:'Parado'},{id:'1',x:90,y:180,a:['KM1','KM3 estrella','T1']},{id:'2',x:90,y:290,a:['KM1','KM2 triángulo']}],
+  t:[{f:'0',t:'1',c:'S2 · S1 · F1'},{f:'1',t:'2',c:'T1'},{f:'1',t:'0',c:'/S1 + /F1',bx:380,ref:1},{f:'2',t:'0',c:'/S1 + /F1',lane:36}]},
+ wire:{i:[['I1','F1','Térmico','NC'],['I2','S1','Stop','NC'],['I3','S2','Start','NO']],
+  q:[['Q1','KM1','Línea','coil'],['Q2','KM2','Triángulo','coil','KM3'],['Q3','KM3','Estrella','coil','KM2'],['Q4','L1','Falla','lamp']]}};
+
+EX.xor={sym:{},rungs:[{c:'X = A · /B + /A · B',e:O(A('A',N('B')),A(N('A'),'B')),out:[Q('X')]}],
+ graf:{s:[{id:'0',x:60,y:60,i:1,a:['X si A · /B + /A · B']}]}};
+
+EX.sem={sym:{I1:'S1 Marcha',I2:'S2 Paro',Q1:'H1 roja',Q2:'H2 amarilla',Q3:'H3 verde',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',T1:'Amarilla',T2:'Roja',T3:'Verde'},
+ rungs:[
+ {c:'E0 → E1: encender',e:A('M0','I1','I2'),out:[S('M1')]},
+ {c:'E1 → E2: terminó la amarilla',e:A('M1','T1'),out:[S('M2'),R('M1')]},
+ {c:'E2 → E3: terminó la roja',e:A('M2','T2'),out:[S('M3'),R('M2')]},
+ {c:'E3 → E1: terminó la verde, el ciclo se repite',e:A('M3','T3'),out:[S('M1'),R('M3')]},
+ {c:'Paro: apaga el semáforo',e:N('I2'),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'Tiempo de amarilla',e:'M1',out:[TON('T1','3 s')]},
+ {c:'Tiempo de roja',e:'M2',out:[TON('T2','10 s')]},
+ {c:'Tiempo de verde',e:'M3',out:[TON('T3','10 s')]},
+ {c:'Lámpara roja',e:'M2',out:[Q('Q1')]},
+ {c:'Lámpara amarilla',e:'M1',out:[Q('Q2')]},
+ {c:'Lámpara verde',e:'M3',out:[Q('Q3')]}],
+ graf:{s:[{id:'0',x:100,y:70,i:1,note:'Semáforo apagado'},{id:'1',x:100,y:180,a:['H2 amarilla','T1 = 3 s']},{id:'2',x:100,y:290,a:['H1 roja','T2 = 10 s']},{id:'3',x:100,y:400,a:['H3 verde','T3 = 10 s']}],
+  t:[{f:'0',t:'1',c:'S1 · S2'},{f:'1',t:'2',c:'T1'},{f:'1',t:'0',c:'/S2',bx:340,ref:1},{f:'2',t:'3',c:'T2'},{f:'2',t:'0',c:'/S2',bx:340,ref:1},{f:'3',t:'1',c:'T3',lane:30},{f:'3',t:'0',c:'/S2',bx:340,ref:1}]},
+ wire:{plc:'PLC 120 VAC, 6 entradas, 4 salidas a relé',i:[['I1','S1','Marcha','NO'],['I2','S2','Paro','NC']],
+  q:[['Q1','H1','Roja','lamp'],['Q2','H2','Amarilla','lamp'],['Q3','H3','Verde','lamp']]}};
+
+const CTU=(v,pt)=>({k:'CTU',v,pt});
+EX.tol={sym:{I1:'Puls. M1',I2:'Puls. M2',I3:'S1 BR1 lleno',I4:'S2 BR2 lleno',I5:'Paro',I6:'F1 térmico',Q1:'KM1 cinta der.',Q2:'KM2 cinta izq.',Q3:'Da tolva A',Q4:'Db tolva B',Q5:'Dc tolva C',M10:'Llenar BR1',M20:'Llenar BR2'},
+ rungs:[
+ {c:'Memoria "llenar BR1": pulsador M1, se corta cuando BR1 se llena',e:A(O('I1','M10'),N('I3'),'I5','I6',N('M20')),out:[Q('M10')]},
+ {c:'Memoria "llenar BR2": pulsador M2, se corta cuando BR2 se llena',e:A(O('I2','M20'),N('I4'),'I5','I6',N('M10')),out:[Q('M20')]},
+ {c:'Cinta a la derecha, hacia BR1 (enclavada)',e:A('M10',N('Q2')),out:[Q('Q1')]},
+ {c:'Cinta a la izquierda, hacia BR2 (enclavada)',e:A('M20',N('Q1')),out:[Q('Q2')]},
+ {c:'Válvula A: solo cuando la cinta va hacia BR1',e:'Q1',out:[Q('Q3')]},
+ {c:'Válvula B: va en los dos recipientes',e:O('Q1','Q2'),out:[Q('Q4')]},
+ {c:'Válvula C: solo cuando la cinta va hacia BR2',e:'Q2',out:[Q('Q5')]}],
+ wire:{i:[['I1','M1','Llenar BR1','NO'],['I2','M2','Llenar BR2','NO'],['I3','S1','BR1 lleno','NO'],['I4','S2','BR2 lleno','NO'],['I5','S0','Paro','NC'],['I6','F1','Térmico','NC']],
+  q:[['Q1','KM1','Cinta der.','coil','KM2'],['Q2','KM2','Cinta izq.','coil','KM1'],['Q3','Da','Tolva A','coil'],['Q4','Db','Tolva B','coil'],['Q5','Dc','Tolva C','coil']]}};
+EX.rob={sym:{I1:'Marcha',I2:'Paro',I3:'Detector',I4:'Fin robot',I5:'F1 cinta 1',I6:'F2 cinta 2',Q1:'KM1 cinta 1',Q2:'Robot',Q3:'KM2 cinta 2',Q4:'H1 piloto',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',C1:'4 cajas',T1:'10 s'},
+ rungs:[
+ {c:'E0 → E1: marcha',e:A('M0','I1','I2'),out:[S('M1')]},
+ {c:'E1 → E2: llegó una caja al detector',e:A('M1','I3'),out:[S('M2'),R('M1')]},
+ {c:'Contar cada caja que el robot termina de colocar',e:A('M2',P('I4')),out:[CTU('C1','4')]},
+ {c:'E2 → E1: robot terminó y todavía no son 4',e:A('M2','I4',N('C1')),out:[S('M1'),R('M2')]},
+ {c:'E2 → E3: robot terminó la cuarta caja',e:A('M2','I4','C1'),out:[S('M3'),R('M2')]},
+ {c:'E3 → E0: pasaron los 10 s de la cinta 2',e:A('M3','T1'),out:[R('M3')]},
+ {c:'Paro o térmicos: todo a reposo',e:O(N('I2'),N('I5'),N('I6')),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'En reposo el contador vuelve a 0',e:'M0',out:[R('C1')]},
+ {c:'Tiempo de la cinta 2',e:'M3',out:[TON('T1','10 s')]},
+ {c:'Cinta 1',e:A('M1','I5'),out:[Q('Q1')]},
+ {c:'Programa del robot',e:'M2',out:[Q('Q2')]},
+ {c:'Cinta 2',e:A('M3','I6'),out:[Q('Q3')]},
+ {c:'Piloto: proceso en marcha',e:O('M1','M2','M3'),out:[Q('Q4')]}],
+ graf:{s:[{id:'0',x:100,y:70,i:1,note:'Reposo, contador en 0'},{id:'1',x:100,y:180,a:['KM1 cinta 1']},{id:'2',x:100,y:290,a:['Robot (Q2)','C1 + 1 al terminar']},{id:'3',x:100,y:400,a:['KM2 cinta 2','T1 = 10 s']}],
+  t:[{f:'0',t:'1',c:'Marcha · Paro'},{f:'1',t:'2',c:'Detector'},{f:'2',t:'3',c:'Fin robot · C1 = 4'},{f:'2',t:'1',c:'Fin robot · C1 < 4',bx:360,ref:1},{f:'3',t:'0',c:'T1',lane:30}]},
+ wire:{i:[['I1','S1','Marcha','NO'],['I2','S2','Paro','NC'],['I3','B1','Detector','NO'],['I4','Robot','Fin de ciclo','NO'],['I5','F1','Térm. cinta 1','NC'],['I6','F2','Térm. cinta 2','NC']],
+  q:[['Q1','KM1','Cinta 1','coil'],['Q2','Robot','Programa','coil'],['Q3','KM2','Cinta 2','coil'],['Q4','H1','En proceso','lamp']]}};
+EX.at={sym:{I1:'S1 Paro',I2:'S2 Marcha',I3:'F1 térmico',Q1:'KM1 alim. AT',Q2:'KM2 estrella',Q3:'KM3 toma 50%',Q4:'KM4 toma 65%',Q5:'KM5 directo',Q6:'H1 marcha',Q7:'H2 falla',M0:'Etapa 0',M1:'Etapa 1',M2:'Etapa 2',M3:'Etapa 3',T1:'Tiempo 50%',T2:'Tiempo 65%'},
+ rungs:[
+ {c:'E0 → E1: marcha, con paro y térmico bien',e:A('M0','I2','I1','I3'),out:[S('M1')]},
+ {c:'E1 → E2: terminó el tiempo al 50%',e:A('M1','T1'),out:[S('M2'),R('M1')]},
+ {c:'E2 → E3: terminó el tiempo al 65%',e:A('M2','T2'),out:[S('M3'),R('M2')]},
+ {c:'Paro o térmico: todo a E0',e:O(N('I1'),N('I3')),out:[R('M1'),R('M2'),R('M3')]},
+ {c:'Etapa inicial',e:nor('M1','M2','M3'),out:[Q('M0')]},
+ {c:'Tiempo en la toma de 50%',e:'M1',out:[TON('T1','5 s')]},
+ {c:'Tiempo en la toma de 65%',e:'M2',out:[TON('T2','5 s')]},
+ {c:'Alimentación del autotransformador',e:O('M1','M2'),out:[Q('Q1')]},
+ {c:'Estrella (neutro) del autotransformador',e:O('M1','M2'),out:[Q('Q2')]},
+ {c:'Motor en la toma de 50% (enclavado con 65%)',e:A('M1',N('Q4')),out:[Q('Q3')]},
+ {c:'Motor en la toma de 65% (enclavado con 50%)',e:A('M2',N('Q3')),out:[Q('Q4')]},
+ {c:'Motor directo a la red (enclavado con KM1)',e:A('M3',N('Q1')),out:[Q('Q5')]},
+ {c:'Piloto de marcha',e:O('M1','M2','M3'),out:[Q('Q6')]},
+ {c:'Piloto de falla térmica',e:N('I3'),out:[Q('Q7')]}],
+ wire:{i:[['I1','S1','Paro','NC'],['I2','S2','Marcha','NO'],['I3','F1','Térmico','NC']],
+  q:[['Q1','KM1','Alim. AT','coil','KM5'],['Q2','KM2','Estrella AT','coil'],['Q3','KM3','Toma 50%','coil','KM4'],['Q4','KM4','Toma 65%','coil','KM3'],['Q5','KM5','Directo','coil','KM1'],['Q6','H1','Marcha','lamp'],['Q7','H2','Falla','lamp']]}};
+
+EX.tq={sym:{I1:'FL1',I2:'FL2',I3:'FL3',Q1:'KM bomba'},rungs:[
+ {c:'Bomba: al menos dos flotadores accionados',e:O(A('I1','I2'),A('I1','I3'),A('I2','I3')),out:[Q('Q1')]}],
+ wire:{i:[['I1','FL1','Depósito 1','NO'],['I2','FL2','Depósito 2','NO'],['I3','FL3','Depósito 3','NO']],q:[['Q1','KM','Bomba','coil']]}};
+{
+ const sym={I1:'Marcha',I2:'Paro',I3:'S1 abajo',I4:'S2 arriba',I5:'S3 inicio',I6:'S4 desengr.',I7:'S5 aclarado',I8:'S6 electrol.',Q1:'KM1 subir',Q2:'KM2 bajar',Q3:'KM3 avanzar',Q4:'KM4 retroceso',Q5:'KM5 electrólisis',M20:'Ciclo activo',T1:'5 s'};
+ for(let k=0;k<=13;k++)sym['M'+k]='Etapa '+k;
+ const tr=[['I4','S2','subió'],['I6','S4','llegó al desengrase'],['I3','S1','bajó al desengrase'],['I4','S2','subió'],['I7','S5','llegó al aclarado'],['I3','S1','bajó al aclarado'],['I4','S2','subió'],['I8','S6','llegó al electrolítico'],['I3','S1','bajó al electrolítico'],['T1','T1 (5 s)','terminó la electrólisis'],['I4','S2','subió'],['I5','S3','volvió al inicio']];
+ const rungs=[{c:'E0 → E1: marcha, con la grúa en condiciones iniciales (S1 y S3)',e:A('M0','I1','I2','I3','I5'),out:[S('M1')]}];
+ tr.forEach(([v,l,d],i)=>rungs.push({c:`E${i+1} → E${i+2}: ${d} (${l})`,e:A('M'+(i+1),v),out:[S('M'+(i+2)),R('M'+(i+1))]}));
+ rungs.push({c:'E13 → E0: la jaula llegó abajo (S1), condiciones iniciales',e:A('M13','I3'),out:[R('M13')]});
+ const ms=[];for(let k=1;k<=13;k++)ms.push('M'+k);
+ rungs.push({c:'Ciclo activo: alguna etapa de 1 a 13 está encendida',e:O(...ms),out:[Q('M20')]});
+ rungs.push({c:'Etapa inicial: no hay ciclo activo',e:N('M20'),out:[Q('M0')]});
+ rungs.push({c:'Paro: apaga E1 a E10 y manda a E11 (subir, retroceder, bajar)',e:A(N('I2'),'M20',N('M12'),N('M13')),out:[...ms.slice(0,10).map(R),S('M11')]});
+ rungs.push({c:'Tiempo en el baño electrolítico',e:'M10',out:[TON('T1','5 s')]});
+ rungs.push({c:'Subir (enclavado con bajar)',e:A(O('M1','M4','M7','M11'),N('Q2')),out:[Q('Q1')]});
+ rungs.push({c:'Bajar (enclavado con subir)',e:A(O('M3','M6','M9','M13'),N('Q1')),out:[Q('Q2')]});
+ rungs.push({c:'Avanzar (enclavado con retroceder)',e:A(O('M2','M5','M8'),N('Q4')),out:[Q('Q3')]});
+ rungs.push({c:'Retroceder (enclavado con avanzar)',e:A('M12',N('Q3')),out:[Q('Q4')]});
+ rungs.push({c:'Proceso de electrólisis',e:'M10',out:[Q('Q5')]});
+ const acts=[null,['KM1 subir'],['KM3 avanzar hasta S4'],['KM2 bajar (desengrase)'],['KM1 subir'],['KM3 avanzar hasta S5'],['KM2 bajar (aclarado)'],['KM1 subir'],['KM3 avanzar hasta S6'],['KM2 bajar (electrolítico)'],['KM5 electrólisis','T1 = 5 s'],['KM1 subir'],['KM4 retroceder'],['KM2 bajar']];
+ const st=acts.map((a,k)=>k===0?{id:'0',x:100,y:70,i:1,note:'Reposo: jaula abajo en S1 y S3'}:{id:String(k),x:100,y:70+k*104,a});
+ const tt=[{f:'0',t:'1',c:'Marcha · Paro · S1 · S3'}];
+ tr.forEach(([v,l],i)=>tt.push({f:String(i+1),t:String(i+2),c:l}));
+ tt.push({f:'13',t:'0',c:'S1',lane:30});
+ EX.gr={sym,rungs,graf:{s:st,t:tt},
+  wire:{i:[['I1','S7','Marcha','NO'],['I2','S8','Paro','NC'],['I3','S1','Abajo','NO'],['I4','S2','Arriba','NO'],['I5','S3','Inicio','NO'],['I6','S4','Desengrase','NO'],['I7','S5','Aclarado','NO'],['I8','S6','Electrolít.','NO']],
+   q:[['Q1','KM1','Subir','coil','KM2'],['Q2','KM2','Bajar','coil','KM1'],['Q3','KM3','Avanzar','coil','KM4'],['Q4','KM4','Retroceder','coil','KM3'],['Q5','KM5','Electrólisis','coil']]}};
+}
+
+/* ================= RENDER ================= */
+for(const el of document.querySelectorAll('[data-r]')){
+ const [k,t]=el.dataset.r.split(':'),X=EX[k];
+ try{
+  if(t==='lad')el.innerHTML=lad(X.rungs,X.sym,{rails:X.rails,num:X.num});
+  else if(t==='fbd')el.innerHTML=fbd(X.rungs,X.sym,{num:X.num});
+  else if(t==='graf')el.innerHTML=graf(X.graf);
+  else if(t==='wire')el.innerHTML=wire(X.wire);
+  else if(t==='eq')el.innerHTML=eqs(X.rungs);
+ }catch(err){el.textContent='No se pudo dibujar este diagrama.';console.error(k,t,err)}
+}
+}
+</script>
+</body>
+</html>
