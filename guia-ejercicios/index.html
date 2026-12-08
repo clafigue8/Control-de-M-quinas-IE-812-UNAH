@@ -102,6 +102,16 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1.5px solid 
 .lista span{grid-row:span 2;font-weight:800;font-stretch:112%;font-size:24px;line-height:1;color:var(--red);min-width:30px}
 .lista b{font-size:16.5px}
 .lista small{color:var(--mut);font-size:14px;line-height:1.4}
+details.fold{border:1.5px solid var(--ink);margin:16px 0;background:var(--bg)}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{margin:0;font-size:18px}
+details.fold>summary::after{content:"+";font-weight:800;font-size:24px;line-height:1;color:var(--red)}
+details.fold[open]>summary::after{content:"−"}
+details.fold>summary:hover,details.fold>summary:focus-visible{background:var(--soft);outline:none}
+details.fold>.inner{padding:0 16px 6px;border-top:1px solid var(--line)}
+details.fold table{margin:8px 0 12px}
+details.fold .eqs{margin:12px 0}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1.5px solid var(--ink)}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:3px}
 .pn a:hover,.pn a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
@@ -1499,6 +1509,23 @@ function show(){let h=location.hash.slice(1);if(!ids.includes(h))h='inicio';
  window.scrollTo(0,0)}
 mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
 addEventListener('hashchange',show);show();
+}
+</script>
+<script>
+{
+const mk=(title,els,anchor)=>{const d=document.createElement('details');d.className='fold';
+ const sm=document.createElement('summary');const h=document.createElement('h3');h.textContent=title;sm.appendChild(h);d.appendChild(sm);
+ const inn=document.createElement('div');inn.className='inner';anchor.before(d);els.forEach(e=>inn.appendChild(e));d.appendChild(inn);return d};
+for(const h of [...document.querySelectorAll('main h3')]){
+ const t=h.textContent;
+ if(!/Entradas y salidas|Ecuaciones|Resumen de etapas/.test(t))continue;
+ const n=h.nextElementSibling;if(!n||!(n.tagName==='TABLE'||n.matches('ol.eqs')))continue;
+ mk(t,[n],h);h.remove();
+}
+for(const tb of [...document.querySelectorAll('main table')]){
+ if(tb.closest('details'))continue;
+ const th=tb.querySelector('th');if(th&&th.textContent.trim()==='Etapa')mk('Resumen de etapas',[tb],tb);
+}
 }
 </script>
 </body>
